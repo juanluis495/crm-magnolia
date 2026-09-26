@@ -1,0 +1,152 @@
+name: magnolia
+
+# Uso:
+#   Desarrollo (solo base de datos):  docker compose up -d db
+#   Producción (todo):                docker compose --profile prod up -d --build
+#   Escalar:                          WEB_REPLICAS=3 WORKER_REPLICAS=2 docker compose --profile prod up -d
+#                                     (o docker compose --profile prod up -d --scale app=3 --scale worker=2)
+#
+# Solo PostgreSQL: sin MongoDB ni Redis. Sesiones, cola de trabajos, bus de tiempo real
+# (LISTEN/NOTIFY), límites de intentos y adjuntos viven en PostgreSQL, por lo que las
+# réplicas de "app" y "worker" no guardan estado y se pueden agregar o quitar en caliente.
+# Detalle y siguientes pasos (PgBouncer, S3/R2, particionado): docs/ESCALABILIDAD.md
+
+# Configuración común de los procesos Node (misma imagen, distinto PROCESS_ROLE).
+x-node-env: &node-env
+  NODE_ENV: production
+  SERVE_FRONTEND: "true"
+  TRUST_PROXY: "1"
+  COOKIE_SECURE: "true"
+  SIMULATOR_ENABLED: "false"
+  APP_BASE_URL: https://${DOMAIN:-localhost}
+  DATABASE_URL: postgres://magnolia_app:${MAGNOLIA_APP_PASSWORD}@db:5432/magnolia
+  # Conexión directa para LISTEN/NOTIFY (si DATABASE_URL pasa a apuntar a PgBouncer, esta no cambia).
+  REALTIME_DATABASE_URL: postgres://magnolia_app:${MAGNOLIA_APP_PASSWORD}@db:5432/magnolia
+  MIGRATION_DATABASE_URL: postgres://magnolia_owner:${MAGNOLIA_OWNER_PASSWORD}@db:5432/magnolia
+
+x-node: &node
+  build: .
+  image: magnolia-crm:latest
+  env_file: .env
+  read_only: true
+  tmpfs:
+    - /tmp
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: magnolia
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD:?Define POSTGRES_SUPERUSER_PASSWORD en .env}
+      MAGNOLIA_OWNER_PASSWORD: ${MAGNOLIA_OWNER_PASSWORD:?Define MAGNOLIA_OWNER_PASSWORD en .env}
+      MAGNOLIA_APP_PASSWORD: ${MAGNOLIA_APP_PASSWORD:?Define MAGNOLIA_APP_PASSWORD en .env}
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    # Conexiones: (réplicas web + workers) × DATABASE_POOL_MAX + 1 de LISTEN por proceso + respaldo.
+    # Con los valores por defecto (2 web + 1 worker, pool 10) se usan ~35 de 200.
+    command: ["postgres", "-c", "max_connections=200"]
+    # Solo en la interfaz local: PostgreSQL nunca se publica a Internet.
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./ops/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d magnolia"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Migraciones + datos base, UNA vez antes de levantar las réplicas (evita carreras entre ellas).
+  migrate:
+    <<: *node
+    profiles: ["prod"]
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      <<: *node-env
+    command: ["sh", "-c", "node dist/db/migrate.js && node dist/db/seed.js"]
+    healthcheck:
+      disable: true
+
+  # API + WebSocket. Sin estado: escala horizontalmente detrás de Caddy.
+  app:
+    <<: *node
+    profiles: ["prod"]
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      <<: *node-env
+      PROCESS_ROLE: web
+    command: ["node", "dist/server.js"]
+    expose:
+      - "3000"
+    deploy:
+      replicas: ${WEB_REPLICAS:-2}
+
+  # Cola de trabajos (webhooks, adjuntos, Dentalink, correos) + tareas programadas.
+  # Varios workers se reparten los trabajos (FOR UPDATE SKIP LOCKED) y las tareas
+  # periódicas se ejecutan una sola vez gracias a los arriendos (scheduler_leases).
+  worker:
+    <<: *node
+    profiles: ["prod"]
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      <<: *node-env
+      PROCESS_ROLE: worker
+    command: ["node", "dist/server.js"]
+    deploy:
+      replicas: ${WORKER_REPLICAS:-1}
+
+  # HTTPS automático (Let's Encrypt), TLS 1.2+ (RNF1). Único servicio expuesto a Internet.
+  # Balancea entre las réplicas de "app" (descubiertas por DNS, ver Caddyfile).
+  caddy:
+    profiles: ["prod"]
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - app
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./ops/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+  # Respaldo diario cifrado (RNF7: RPO 24 h). Copia /backups fuera del servidor (ver README).
+  backup:
+    profiles: ["prod"]
+    build: ./ops/backup
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGDATABASE: magnolia
+      PGUSER: magnolia_owner
+      PGPASSWORD: ${MAGNOLIA_OWNER_PASSWORD}
+      BACKUP_PASSPHRASE: ${BACKUP_PASSPHRASE:?Define BACKUP_PASSPHRASE en .env}
+      BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-30}
+    volumes:
+      - ./backups:/backups
+
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:

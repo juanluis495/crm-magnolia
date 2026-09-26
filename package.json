@@ -1,0 +1,28 @@
+{
+  "name": "magnolia-crm",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CRM de captación omnicanal para Odontología Magnolia",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "setup": "node scripts/setup-env.mjs",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "migrate": "npm run migrate -w backend",
+    "seed": "npm run seed -w backend",
+    "seed:demo": "npm run seed:demo -w backend",
+    "dev:backend": "npm run dev -w backend",
+    "dev:frontend": "npm run dev -w frontend",
+    "build": "npm run build -w backend && npm run build -w frontend",
+    "test": "npm run test -w backend",
+    "test:coverage": "npm run test:coverage -w backend",
+    "typecheck": "npm run typecheck -w backend && npm run typecheck -w frontend",
+    "check:integrations": "npm run check:integrations -w backend"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

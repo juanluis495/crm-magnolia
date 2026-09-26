@@ -1,0 +1,32 @@
+# Proxy inverso con HTTPS automático (Let's Encrypt). Caddy usa TLS 1.2+ con cifrados modernos
+# por defecto (RNF1). DOMAIN se define en .env (p. ej. crm.odontologiamagnolia.cl).
+{$DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+
+	# Límite de tamaño de solicitudes a nivel de borde
+	request_body {
+		max_size 1MB
+	}
+
+	reverse_proxy {
+		# Réplicas de "app" descubiertas por el DNS de Docker: al escalar (--scale app=N)
+		# Caddy incorpora o retira réplicas sin reiniciarse.
+		dynamic a {
+			name app
+			port 3000
+			refresh 5s
+		}
+		# Afinidad por cookie: el respaldo "long-polling" de Socket.IO requiere que las
+		# solicitudes de un mismo cliente lleguen a la misma réplica. La cookie solo
+		# identifica la réplica (no contiene datos de sesión ni personales).
+		lb_policy cookie magnolia_lb
+		# Si una réplica no responde (reinicio, despliegue), reintenta en otra.
+		lb_try_duration 5s
+		fail_duration 10s
+	}
+}

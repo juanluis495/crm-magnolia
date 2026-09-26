@@ -1,0 +1,66 @@
+<!--
+  Formulario de contacto para el sitio web de la clínica.
+  Envía el lead directamente al CRM (canal "Sitio web"), capturando la campaña desde
+  los parámetros UTM de la URL. NO solicita RUT ni datos de salud (minimización).
+
+  Requisitos:
+  1. Agregar el dominio del sitio a WEB_FORM_ALLOWED_ORIGINS en el .env del CRM.
+  2. Reemplazar CRM_URL por la URL pública del CRM.
+  3. Si el sitio tiene Content-Security-Policy, permitir connect-src hacia el CRM.
+-->
+<form id="magnolia-contacto" novalidate>
+  <label>Nombre <input name="name" required maxlength="120" autocomplete="name" /></label>
+  <label>Teléfono <input name="phone" type="tel" maxlength="30" autocomplete="tel" placeholder="+56 9 1234 5678" /></label>
+  <label>Correo <input name="email" type="email" maxlength="254" autocomplete="email" /></label>
+  <label>¿Qué te interesa?
+    <select name="inquiryReason">
+      <option value="">Selecciona…</option>
+      <option value="ortodoncia">Ortodoncia</option>
+      <option value="evaluacion">Evaluación general</option>
+      <option value="limpieza">Limpieza</option>
+      <option value="estetica">Estética</option>
+      <option value="implantes">Implantes</option>
+      <option value="urgencia">Urgencia</option>
+    </select>
+  </label>
+  <label>Mensaje <textarea name="message" maxlength="1000"></textarea></label>
+  <!-- Campo trampa para bots: oculto para personas. No eliminar. -->
+  <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
+  <p><small>Por tu seguridad, no incluyas tu RUT ni información médica en este formulario.</small></p>
+  <button type="submit">Enviar</button>
+  <p id="magnolia-contacto-estado" role="status"></p>
+</form>
+
+<script>
+  (function () {
+    var CRM_URL = 'https://crm.odontologiamagnolia.cl';
+    var form = document.getElementById('magnolia-contacto');
+    var status = document.getElementById('magnolia-contacto-estado');
+    var utm = new URLSearchParams(location.search);
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var data = Object.fromEntries(new FormData(form).entries());
+      if (!data.name || (!data.phone && !data.email)) {
+        status.textContent = 'Indica tu nombre y un teléfono o correo.';
+        return;
+      }
+      ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) {
+        if (utm.get(k)) data[k] = utm.get(k).slice(0, 200);
+      });
+      if (!data.inquiryReason) delete data.inquiryReason;
+      status.textContent = 'Enviando…';
+      fetch(CRM_URL + '/api/public/web-leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (res) {
+          status.textContent = res.ok ? res.j.message : (res.j.error && res.j.error.message) || 'No se pudo enviar.';
+          if (res.ok) form.reset();
+        })
+        .catch(function () { status.textContent = 'No se pudo enviar. Intenta nuevamente o escríbenos por WhatsApp.'; });
+    });
+  })();
+</script>
