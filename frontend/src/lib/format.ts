@@ -53,6 +53,25 @@ export const fmtTime = (d: string | Date) => tf.format(new Date(d));
 export const todayChile = () => dayKey.format(new Date());
 export const chileDay = (d: string | Date) => dayKey.format(new Date(d));
 
+const clp = new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 });
+/** Pesos chilenos: 1250000 → "$1.250.000". */
+export const fmtCLP = (n: number | null | undefined) => (n === null || n === undefined ? '—' : clp.format(n));
+/** Para inputs de monto: deja solo dígitos y muestra separador de miles ("1250000" → "1.250.000"). */
+export const formatAmountInput = (v: string) => {
+  const digits = v.replace(/\D/g, '').replace(/^0+(?=\d)/, '').slice(0, 10);
+  return digits ? Number(digits).toLocaleString('es-CL') : '';
+};
+export const parseAmountInput = (v: string): number | null => {
+  const digits = v.replace(/\D/g, '');
+  return digits ? Number(digits) : null;
+};
+/** ROAS como multiplicador: 2.5 → "2,5x". */
+export const fmtRoas = (n: number | null | undefined) => (n === null || n === undefined ? '—' : `${n.toLocaleString('es-CL', { maximumFractionDigits: 2 })}x`);
+
+const monthFmt = new Intl.DateTimeFormat('es-CL', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+/** "2026-11" → "noviembre de 2026". */
+export const fmtMonth = (ym: string) => monthFmt.format(new Date(`${ym}-15T12:00:00Z`));
+
 export function addDays(isoDay: string, days: number): string {
   const d = new Date(`${isoDay}T12:00:00Z`);
   d.setUTCDate(d.getUTCDate() + days);

@@ -77,7 +77,13 @@ frontend/src/
 ops/                   init de PostgreSQL, Caddy, respaldos, formulario web de ejemplo
 docs/SEGURIDAD.md      controles de seguridad y privacidad
 docs/ESCALABILIDAD.md  réplicas, workers, PgBouncer, S3/R2, siguientes pasos
+docs/Manual_de_uso_CRM_Magnolia.pdf  manual de procedimientos para el personal (fuente editable en docs/manual/)
 ```
+
+## Solo verlo (Windows)
+
+Con Docker Desktop abierto, haz doble clic en **`ver-crm.cmd`**. Inicia la base de datos, compila
+si hace falta y abre http://localhost:3000. Para detenerlo, cierra la ventana negra.
 
 ## Puesta en marcha (desarrollo)
 

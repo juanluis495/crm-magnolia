@@ -19,6 +19,7 @@ export const PERMISSIONS = [
   'followups:manage',
   'dentalink:sync',
   'dashboard:read',
+  'marketing:manage', // inversión publicitaria (CPA / ROAS)
   'users:manage',
   'quick_replies:use',
   'quick_replies:manage',

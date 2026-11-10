@@ -66,6 +66,35 @@ describe('Redacción de datos sensibles', () => {
     expect(requestsRut('Por tu seguridad, no compartas tu RUT por este chat.')).toBe(false);
     expect(requestsRut('Hola, ¿cómo estás?')).toBe(false);
   });
+
+  it('bloquea cualquier forma de pedir o mencionar el RUT por redes sociales', () => {
+    const blocked = [
+      '¿Me puedes enviar tu RUT para dejar la reserva?',
+      'Genial. ¿Me pasas tu rut porfa?',
+      'Mándame tu rut y te agendo',
+      'Tu RUT por favor',
+      '¿Me das tu R.U.T.?',
+      'No olvides mandarme tu RUT.',
+      '¿No me envías tu RUT?',
+      'No te preocupes. Escríbeme tu RUT aquí mismo.',
+      'Para la ficha necesito tu número de cédula',
+      'Me confirmas tu RUN',
+      'Te envío un formulario para que registres tu RUT.',
+    ];
+    for (const text of blocked) expect(requestsRut(text), text).toBe(true);
+  });
+
+  it('permite advertencias y textos sin mención del RUT', () => {
+    const allowed = [
+      'Nunca te pediremos tu RUT por este medio.',
+      'No nos envíes tu RUT por aquí: te mandaremos un enlace seguro.',
+      '¡Perfecto! Para agendar tu hora te enviaremos un formulario seguro de la clínica. Por tu seguridad, no compartas datos personales como tu RUT por este chat.',
+      'Recuerda traer tu cédula de identidad a la cita.',
+      'Estamos en la ruta 68, a pasos de tu rutina diaria.',
+      'We run a promo this week',
+    ];
+    for (const text of allowed) expect(requestsRut(text), text).toBe(false);
+  });
 });
 
 describe('Cifrado AES-256-GCM e índice ciego', () => {

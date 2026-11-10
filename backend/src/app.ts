@@ -17,6 +17,7 @@ import { conversationsRouter } from './modules/conversations/conversations.route
 import { dashboardRouter } from './modules/dashboard/dashboard.routes.js';
 import { followupsRouter } from './modules/followups/followups.routes.js';
 import { dentalinkRouter, leadsRouter } from './modules/leads/leads.routes.js';
+import { adSpendRouter } from './modules/marketing/adSpend.routes.js';
 import { mediaRouter } from './modules/media/media.routes.js';
 import { notificationsRouter } from './modules/notifications/notifications.routes.js';
 import { privacyRouter } from './modules/privacy/privacy.routes.js';
@@ -122,6 +123,7 @@ export function createApp() {
   app.use('/api/notifications', notificationsRouter);
   app.use('/api/quick-replies', quickRepliesRouter);
   app.use('/api/dashboard', dashboardRouter);
+  app.use('/api/ad-spend', adSpendRouter);
   app.use('/api/audit', auditRouter);
   app.use('/api/privacy', privacyRouter);
   app.use('/api/dev', simulatorRouter);

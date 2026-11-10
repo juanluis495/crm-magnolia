@@ -30,6 +30,7 @@ export interface LeadRow {
   consent_version: string | null;
   do_not_contact: boolean;
   appointment_at: Date | null;
+  treatment_amount: number | null;
   dentalink_patient_id: string | null;
   dentalink_appointment_id: string | null;
   dentalink_status: 'pendiente' | 'sincronizado' | 'error' | null;
@@ -73,6 +74,7 @@ export function toLeadDto(l: LeadRow, opts: { limited?: boolean } = {}) {
     consentVersion: l.consent_version,
     doNotContact: l.do_not_contact,
     appointmentAt: l.appointment_at,
+    treatmentAmount: limited ? null : l.treatment_amount,
     dentalink: {
       status: l.dentalink_status,
       patientId: l.dentalink_patient_id,
@@ -227,6 +229,7 @@ export interface LeadPatch {
   inquiryReason?: InquiryReason | null;
   assignedTo?: string | null;
   doNotContact?: boolean;
+  treatmentAmount?: number | null;
 }
 
 export async function updateLead(leadId: string, patch: LeadPatch, db: Queryable): Promise<{ lead: LeadRow; fields: string[] }> {
@@ -238,6 +241,7 @@ export async function updateLead(leadId: string, patch: LeadPatch, db: Queryable
     inquiryReason: 'inquiry_reason',
     assignedTo: 'assigned_to',
     doNotContact: 'do_not_contact',
+    treatmentAmount: 'treatment_amount',
   };
   const sets: string[] = [];
   const params: unknown[] = [leadId];

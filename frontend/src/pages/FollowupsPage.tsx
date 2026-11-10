@@ -56,7 +56,7 @@ export function FollowupsPage() {
           <ul className="divide-y divide-stone-100">
             {data.map((f) => (
               <li key={f.id} className={cx('flex flex-wrap items-center gap-3 px-4 py-3', f.overdue && 'bg-red-50/50')}>
-                <div className="w-36 shrink-0">
+                <div className="w-48 shrink-0">
                   <p className={cx('text-sm font-medium', f.overdue ? 'text-red-700' : 'text-stone-900')}>{fmtDateTime(f.dueAt)}</p>
                   <p className="text-xs text-stone-500">{f.overdue ? `Vencido ${timeAgo(f.dueAt)}` : timeAgo(f.dueAt)}</p>
                 </div>

@@ -1,11 +1,13 @@
 import { useQuery } from '@tanstack/react-query';
 import { ChartColumn } from 'lucide-react';
 import { useMemo, useState, type ReactNode } from 'react';
+import { Link } from 'react-router';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis, type TooltipContentProps } from 'recharts';
+import { useAuth } from '../auth/AuthContext';
 import { ChannelBadge } from '../components/badges';
 import { Alert, Card, cx, EmptyState, PageHeader, Spinner } from '../components/ui';
 import { api, errorMessage } from '../lib/api';
-import { addDays, CHANNEL_LABEL, fmtDate, LOST_REASON_LABEL, minutesLabel, todayChile } from '../lib/format';
+import { addDays, CHANNEL_LABEL, fmtCLP, fmtDate, fmtRoas, LOST_REASON_LABEL, minutesLabel, todayChile } from '../lib/format';
 import type { Channel, LeadStatus, LostReason } from '../lib/types';
 
 /**
@@ -28,6 +30,17 @@ interface DashboardData {
   byCampaign: Array<{ campaign: string; channel: Channel; leads: number; citas: number; conversion: number }>;
   daily: Array<{ day: string; channel: Channel; n: number }>;
   statusNow: Partial<Record<LeadStatus, number>>;
+  /** Solo campañas con inversión registrada en el período (montos en CLP). */
+  marketing: CampaignReturn & { campaigns: Array<CampaignReturn & { campaign: string }> };
+}
+
+interface CampaignReturn {
+  spend: number;
+  leads: number;
+  citas: number;
+  revenue: number;
+  cpa: number | null;
+  roas: number | null;
 }
 
 const PRESETS = [
@@ -74,6 +87,7 @@ function HorizontalBars({ data, format, domainMax }: { data: Array<{ name: strin
 }
 
 export function DashboardPage() {
+  const { can } = useAuth();
   const today = todayChile();
   const [from, setFrom] = useState(addDays(today, -29));
   const [to, setTo] = useState(today);
@@ -100,7 +114,7 @@ export function DashboardPage() {
     <div className="mx-auto max-w-7xl p-4 sm:p-6">
       <PageHeader
         title="Métricas de captación"
-        description="Leads creados en el período, su conversión a cita y el tiempo de primera respuesta."
+        description="Leads creados en el período, su conversión a cita, el tiempo de primera respuesta y el retorno de la inversión publicitaria."
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <div className="flex rounded-lg border border-stone-300 bg-white p-0.5" role="group" aria-label="Rango rápido">
@@ -142,6 +156,32 @@ export function DashboardPage() {
             <StatTile label="Conversión a cita" value={`${data.totals.conversion.toLocaleString('es-CL')} %`} sub="Citas / leads" />
             <StatTile label="1ª respuesta (mediana)" value={minutesLabel(data.totals.median_response_min)} sub={`Promedio: ${minutesLabel(data.totals.avg_response_min)}`} />
             <StatTile label="Perdidos" value={data.totals.perdidos} sub={data.totals.leads ? `${Math.round((data.totals.perdidos / data.totals.leads) * 100)} % del total` : undefined} />
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-3">
+            <StatTile
+              label="Inversión publicitaria"
+              value={data.marketing.campaigns.length ? fmtCLP(data.marketing.spend) : '—'}
+              sub={
+                data.marketing.campaigns.length ? (
+                  `${data.marketing.campaigns.length} campaña${data.marketing.campaigns.length === 1 ? '' : 's'} con inversión`
+                ) : can('marketing:manage') ? (
+                  <Link to="/inversion" className="text-brand-700 hover:underline">Registrar inversión</Link>
+                ) : (
+                  'Sin inversión registrada'
+                )
+              }
+            />
+            <StatTile
+              label="CPA (costo por cita)"
+              value={fmtCLP(data.marketing.cpa)}
+              sub={data.marketing.campaigns.length ? `Inversión / ${data.marketing.citas} cita${data.marketing.citas === 1 ? '' : 's'} de esas campañas` : 'Inversión / citas'}
+            />
+            <StatTile
+              label="ROAS (retorno)"
+              value={fmtRoas(data.marketing.roas)}
+              sub={data.marketing.campaigns.length ? `Ingresos ${fmtCLP(data.marketing.revenue)} / inversión` : 'Ingresos / inversión'}
+            />
           </div>
 
           <div className="grid gap-4 lg:grid-cols-3">
@@ -203,6 +243,49 @@ export function DashboardPage() {
                 </tbody>
               </table>
             </div>
+          </Card>
+
+          <Card
+            title="Inversión y retorno por campaña"
+            actions={can('marketing:manage') && <Link to="/inversion" className="text-sm font-medium text-brand-700 hover:underline">Registrar inversión</Link>}
+          >
+            {data.marketing.campaigns.length ? (
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <caption className="sr-only">CPA y ROAS por campaña</caption>
+                  <thead className="border-b border-stone-200 text-left text-xs text-stone-500">
+                    <tr>
+                      <th className="py-2 pr-3 font-medium">Campaña</th>
+                      <th className="px-3 py-2 text-right font-medium">Inversión</th>
+                      <th className="px-3 py-2 text-right font-medium">Leads</th>
+                      <th className="px-3 py-2 text-right font-medium">Citas</th>
+                      <th className="px-3 py-2 text-right font-medium">CPA</th>
+                      <th className="px-3 py-2 text-right font-medium">Ingresos</th>
+                      <th className="py-2 pl-3 text-right font-medium">ROAS</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-stone-100 tabular-nums">
+                    {data.marketing.campaigns.map((c) => (
+                      <tr key={c.campaign}>
+                        <td className="py-2 pr-3 font-medium text-stone-900">{c.campaign}</td>
+                        <td className="px-3 py-2 text-right">{fmtCLP(c.spend)}</td>
+                        <td className="px-3 py-2 text-right">{c.leads}</td>
+                        <td className="px-3 py-2 text-right">{c.citas}</td>
+                        <td className="px-3 py-2 text-right font-medium">{fmtCLP(c.cpa)}</td>
+                        <td className="px-3 py-2 text-right">{fmtCLP(c.revenue)}</td>
+                        <td className="py-2 pl-3 text-right font-medium">{fmtRoas(c.roas)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p className="mt-3 text-xs text-stone-500">
+                  Solo campañas con inversión registrada. Si el período no cubre el mes completo, la inversión mensual se prorratea por días. Los ingresos son
+                  los montos de tratamiento anotados en la ficha de cada lead.
+                </p>
+              </div>
+            ) : (
+              <p className="py-6 text-center text-sm text-stone-500">No hay inversión publicitaria registrada para este período.</p>
+            )}
           </Card>
 
           <Card title="Campañas con más leads">

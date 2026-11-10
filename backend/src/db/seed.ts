@@ -136,7 +136,8 @@ async function seedAdmin(): Promise<{ id: string; email: string } | null> {
 const FIRST = ['Valentina', 'Joaquín', 'Catalina', 'Matías', 'Fernanda', 'Ignacio', 'Daniela', 'Sofía', 'Tomás', 'Antonia', 'Benjamín', 'Isidora', 'Martina', 'Vicente', 'Josefa', 'Agustín', 'Florencia', 'Cristóbal', 'Emilia', 'Diego', 'Trinidad', 'Maximiliano', 'Constanza', 'Sebastián'];
 const LAST = ['Pérez', 'Morales', 'Fuentes', 'González', 'Castillo', 'Rojas', 'Soto', 'Herrera', 'Vergara', 'Reyes', 'Silva', 'Paredes', 'Muñoz', 'Contreras', 'Sepúlveda', 'Araya', 'Espinoza', 'Tapia', 'Navarro', 'Carrasco'];
 const CAMPAIGNS: Record<string, Array<string | null>> = {
-  whatsapp: ['Brackets Septiembre', null, null, 'Evaluación gratis Octubre'],
+  // Con este orden, las citas demo (WhatsApp) vienen de campañas con inversión: el dashboard muestra CPA y ROAS.
+  whatsapp: ['Brackets Septiembre', null, 'Evaluación gratis Octubre', null, 'Brackets Septiembre'],
   instagram: ['Ortodoncia invisible IG', 'Evaluación gratis Octubre', null],
   facebook: ['Evaluación gratis Octubre', 'Blanqueamiento FB', null],
   web: ['google-limpieza', null],
@@ -286,6 +287,51 @@ async function seedDemo(admin: { id: string; email: string }): Promise<void> {
   console.log('\nLeads demo creados:', total.map((t) => `${t.status}=${t.n}`).join(', '));
 }
 
+/**
+ * Inversión publicitaria (mes actual y anterior) y montos de tratamiento de ejemplo para que el
+ * dashboard muestre CPA y ROAS. Idempotente: se omite si ya hay inversión registrada.
+ */
+async function seedDemoMarketing(admin: { id: string }): Promise<void> {
+  if (await queryOne(`SELECT 1 FROM ad_spend LIMIT 1`)) {
+    console.log('Ya existe inversión publicitaria: se omite la de demostración.');
+    return;
+  }
+  const MONTHLY: Record<string, number> = {
+    'evaluación gratis octubre': 180_000,
+    'ortodoncia invisible ig': 250_000,
+    'brackets septiembre': 120_000,
+    'blanqueamiento fb': 90_000,
+    'google-limpieza': 60_000,
+  };
+  // Solo campañas que tienen leads, para no mostrar inversión sin resultados en la demo.
+  const campaigns = await query<{ campaign: string }>(
+    `SELECT DISTINCT ON (lower(btrim(campaign))) btrim(campaign) AS campaign FROM leads WHERE campaign IS NOT NULL ORDER BY lower(btrim(campaign))`,
+  );
+  const monthly = campaigns.map((c) => [c.campaign, MONTHLY[c.campaign.toLowerCase()] ?? 100_000] as const);
+  for (const monthsAgo of [0, 1]) {
+    for (const [campaign, amount] of monthly) {
+      await pool.query(
+        `INSERT INTO ad_spend (month, campaign, amount, created_by)
+         VALUES (date_trunc('month', (now() AT TIME ZONE 'America/Santiago') - make_interval(months => $1))::date, $2, $3, $4)`,
+        [monthsAgo, campaign, amount, admin.id],
+      );
+    }
+  }
+  const updated = await pool.query(
+    `UPDATE leads SET treatment_amount = CASE inquiry_reason
+                                           WHEN 'ortodoncia' THEN 1200000
+                                           WHEN 'implantes' THEN 950000
+                                           WHEN 'estetica' THEN 250000
+                                           WHEN 'urgencia' THEN 60000
+                                           WHEN 'limpieza' THEN 45000
+                                           WHEN 'evaluacion' THEN 35000
+                                           ELSE CASE WHEN campaign ILIKE '%brackets%' OR campaign ILIKE '%ortodoncia%' THEN 1200000
+                                                     ELSE 180000 END END
+      WHERE status = 'cita_agendada' AND treatment_amount IS NULL AND anonymized_at IS NULL`,
+  );
+  console.log(`Inversión publicitaria demo: ${monthly.length} campañas × 2 meses; monto de tratamiento en ${updated.rowCount} citas.`);
+}
+
 async function main() {
   const demo = process.argv.includes('--demo');
   await seedPolicy();
@@ -293,7 +339,8 @@ async function main() {
   const admin = await seedAdmin();
   if (demo) {
     if (!admin) throw new Error('Se necesita un administrador para cargar datos demo.');
-    await seedDemo(admin);
+    await seedDemo(admin); // valida el entorno (sandbox/mock) antes de cualquier dato demo
+    await seedDemoMarketing(admin);
   }
   console.log('Seed completado.');
 }

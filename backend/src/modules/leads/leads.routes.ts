@@ -111,6 +111,8 @@ const patchSchema = z
     inquiryReason: z.enum(INQUIRY_REASONS).nullable().optional(),
     assignedTo: z.uuid().nullable().optional(),
     doNotContact: z.boolean().optional(),
+    // Monto del tratamiento en pesos chilenos (para el ROAS del dashboard).
+    treatmentAmount: z.number().int().min(0).max(1_000_000_000).nullable().optional(),
   })
   .strict();
 

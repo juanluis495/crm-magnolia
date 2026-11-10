@@ -25,7 +25,7 @@ Ley 20.584, ISO/IEC 27001:2022, OWASP Top 10 2021).
 - TLS 1.2+ en el borde con Caddy (HTTPS automático, HSTS). Cifrado en reposo del disco en el proveedor cloud + AES-256-GCM a nivel de campo.
 - Llavero de claves con identificador (`k1.…`) para **rotación** sin reescritura masiva (`ENCRYPTION_KEYS`, `ENCRYPTION_ACTIVE_KEY_ID`).
 - **El RUT nunca se pide por Meta**, reforzado por código:
-  - Mensajes salientes que *soliciten* el RUT por WhatsApp/Instagram/Facebook se bloquean (`RUT_REQUEST_BLOCKED`).
+  - Por WhatsApp/Instagram/Facebook se bloquea (`RUT_REQUEST_BLOCKED`) todo mensaje escrito que *pida o mencione* el RUT, en cualquier forma («¿me puedes enviar tu RUT?», «mándame tu rut», «tu RUT por favor», «número de cédula», RUN…). Solo se permiten advertencias al paciente («no compartas tu RUT por este chat»); una pregunta nunca cuenta como advertencia. El mensaje estándar de «Enviar formulario seguro» no pasa por esta regla.
   - Mensajes salientes que *contengan* un RUT se bloquean en todos los canales (`RUT_IN_MESSAGE`).
   - RUT escritos por pacientes en canales de Meta se ocultan antes de persistir (incluido el payload crudo del webhook) y se notifica a recepción.
   - Campos `rut/run/dni/cédula/identificación` de formularios Lead Ads se descartan sin guardarse.

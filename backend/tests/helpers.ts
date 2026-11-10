@@ -13,6 +13,7 @@ export const app = createApp();
 const TABLES = [
   'notifications', 'followups', 'consents', 'consent_requests', 'messages', 'conversations', 'contact_identities',
   'lead_status_history', 'leads', 'webhook_events', 'jobs', 'quick_replies', 'sessions', 'users', 'privacy_policies',
+  'ad_spend',
 ];
 
 export const POLICY_BODY = 'Política de privacidad de prueba. '.repeat(5);

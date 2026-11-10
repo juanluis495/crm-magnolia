@@ -27,11 +27,13 @@ import { api, download, errorMessage } from '../lib/api';
 import {
   CHANNEL_LABEL,
   fmtDateTime,
+  formatAmountInput,
   formatRutInput,
   INQUIRY_LABEL,
   isValidRut,
   LOST_REASON_LABEL,
   minutesLabel,
+  parseAmountInput,
   STATUS_LABEL,
   todayChile,
 } from '../lib/format';
@@ -49,6 +51,7 @@ function ContactCard({ lead, readOnly }: { lead: Lead; readOnly: boolean }) {
     campaign: lead.campaign ?? '',
     inquiryReason: lead.inquiryReason ?? '',
     assignedTo: lead.assignedTo ?? '',
+    treatmentAmount: lead.treatmentAmount === null ? '' : formatAmountInput(String(lead.treatmentAmount)),
   };
   const [form, setForm] = useState(initial);
   useEffect(() => setForm(initial), [lead.updatedAt]);
@@ -66,7 +69,7 @@ function ContactCard({ lead, readOnly }: { lead: Lead; readOnly: boolean }) {
   function submit() {
     const patch: Record<string, unknown> = {};
     for (const k of Object.keys(form) as Array<keyof typeof form>) {
-      if (form[k] !== initial[k]) patch[k] = form[k] === '' ? null : form[k];
+      if (form[k] !== initial[k]) patch[k] = k === 'treatmentAmount' ? parseAmountInput(form[k]) : form[k] === '' ? null : form[k];
     }
     save.mutate(patch);
   }
@@ -136,6 +139,21 @@ function ContactCard({ lead, readOnly }: { lead: Lead; readOnly: boolean }) {
                 </option>
               ))}
             </select>
+          )}
+        </Field>
+        <Field label="Monto del tratamiento (CLP)" hint="Lo que el paciente aceptó o pagó. Se usa para el ROAS en Métricas.">
+          {(id) => (
+            <div className="relative">
+              <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-sm text-stone-500">$</span>
+              <input
+                id={id}
+                className="input pl-7 tabular-nums"
+                inputMode="numeric"
+                placeholder="Sin registrar"
+                value={form.treatmentAmount}
+                onChange={(e) => setForm((f) => ({ ...f, treatmentAmount: formatAmountInput(e.target.value) }))}
+              />
+            </div>
           )}
         </Field>
       </div>
@@ -582,7 +600,7 @@ function TimelineEntry({ item }: { item: TimelineItem }) {
           <p className="text-xs text-stone-500">
             {dir === 'in' ? `Mensaje recibido por ${CHANNEL_LABEL[d.channel as Channel]}` : dir === 'out' ? `Respuesta de ${d.by ?? 'la clínica'}` : 'Aviso del sistema'}
           </p>
-          <div className={cx('mt-0.5 rounded-lg px-2.5 py-1.5 text-sm whitespace-pre-wrap', dir === 'in' ? 'bg-stone-100 text-stone-800' : dir === 'out' ? 'bg-brand-50 text-brand-900' : 'bg-amber-50 text-amber-900')}>
+          <div className={cx('mt-0.5 rounded-lg px-2.5 py-1.5 text-sm whitespace-pre-wrap [overflow-wrap:anywhere]', dir === 'in' ? 'bg-stone-100 text-stone-800' : dir === 'out' ? 'bg-brand-50 text-brand-900' : 'bg-amber-50 text-amber-900')}>
             {Boolean(item.data.media) && <MediaAttachment media={item.data.media as MessageMedia} />}
             {d.body as string}
           </div>

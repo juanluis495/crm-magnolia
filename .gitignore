@@ -11,3 +11,8 @@ backups/
 .idea/
 CREDENCIALES-DEMO.txt
 .claude/
+
+# Manual: archivos generados al reconstruir el PDF
+docs/manual/manual.html
+docs/manual/pass1.pdf
+docs/manual/edge-profile-pdf/

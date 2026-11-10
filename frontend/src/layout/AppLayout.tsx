@@ -14,6 +14,7 @@ import {
   Stethoscope,
   UserCog,
   UserRound,
+  Wallet,
   X,
 } from 'lucide-react';
 import { useEffect, useRef, useState, type ComponentType } from 'react';
@@ -42,6 +43,7 @@ const NAV: Array<{ section?: string; items: NavItem[] }> = [
       { to: '/leads', label: 'Pacientes derivados', icon: Stethoscope, show: (can) => !can('leads:read') && can('leads:read_derived') },
       { to: '/seguimientos', label: 'Seguimientos', icon: CalendarClock, perm: 'followups:manage' },
       { to: '/dashboard', label: 'Métricas', icon: ChartColumn, perm: 'dashboard:read' },
+      { to: '/inversion', label: 'Inversión publicitaria', icon: Wallet, perm: 'marketing:manage' },
     ],
   },
   {

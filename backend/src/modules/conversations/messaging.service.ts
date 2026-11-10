@@ -51,7 +51,7 @@ export function assertMessageAllowed(channel: Channel, body: string): void {
   }
   if (META_CHANNELS.includes(channel) && requestsRut(body)) {
     throw unprocessable(
-      'No está permitido solicitar el RUT por redes sociales o WhatsApp. Usa "Enviar formulario seguro" para que el paciente lo ingrese de forma protegida.',
+      'Por WhatsApp, Instagram y Facebook no se solicita ni se menciona el RUT. Usa «Enviar formulario seguro» para que el paciente lo ingrese de forma protegida.',
       'RUT_REQUEST_BLOCKED',
     );
   }

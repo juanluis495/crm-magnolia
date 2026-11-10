@@ -230,4 +230,47 @@ describe('Dashboard de métricas (RF8, HU14)', () => {
     const rec = await loginAs('recepcionista');
     expect((await rec.agent.get('/api/dashboard').query({ from: today, to: today })).status).toBe(403);
   });
+
+  it('calcula CPA y ROAS con la inversión registrada, prorrateada por días', async () => {
+    const { agent, csrf } = await loginAs('admin');
+    const a = await captureFormLead({ channel: 'facebook', kind: 'lead_ad', submissionId: 'm1', fullName: 'A', phone: '+56900000011', campaign: 'Promo FB' });
+    await captureFormLead({ channel: 'instagram', kind: 'lead_ad', submissionId: 'm2', fullName: 'B', phone: '+56900000012', campaign: ' promo fb' });
+    const c = await captureFormLead({ channel: 'web', kind: 'web', fullName: 'C', phone: '+56900000013', campaign: 'Sin inversión' });
+    await changeLeadStatusTx(a.leadId, { status: 'cita_agendada' }, { userId: null });
+    await changeLeadStatusTx(c.leadId, { status: 'cita_agendada' }, { userId: null }); // campaña sin inversión: no cuenta
+
+    const rec = await loginAs('recepcionista');
+    const patch = await rec.agent.patch(`/api/leads/${a.leadId}`).set('X-CSRF-Token', rec.csrf).send({ treatmentAmount: 450000 });
+    expect(patch.status).toBe(200);
+    expect(patch.body.lead.treatmentAmount).toBe(450000);
+    expect((await rec.agent.get('/api/ad-spend')).status).toBe(403);
+    expect((await rec.agent.post('/api/ad-spend').set('X-CSRF-Token', rec.csrf).send({ month: '2026-01', campaign: 'X', amount: 1 })).status).toBe(403);
+
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santiago' }).format(new Date());
+    const month = today.slice(0, 7);
+    const daysInMonth = new Date(Date.UTC(Number(today.slice(0, 4)), Number(today.slice(5, 7)), 0)).getUTCDate();
+    const created = await agent.post('/api/ad-spend').set('X-CSRF-Token', csrf).send({ month, campaign: 'Promo FB', amount: 300000 });
+    expect(created.status).toBe(201);
+    expect(created.body.item).toMatchObject({ month, campaign: 'Promo FB', amount: 300000 });
+    const dup = await agent.post('/api/ad-spend').set('X-CSRF-Token', csrf).send({ month, campaign: 'promo fb ', amount: 1 });
+    expect(dup.status).toBe(409);
+    expect(dup.body.error.code).toBe('AD_SPEND_EXISTS');
+    expect((await agent.get('/api/ad-spend/campaigns')).body.items).toEqual(expect.arrayContaining(['Promo FB', 'Sin inversión']));
+
+    // Mes completo: la inversión entra entera.
+    const full = await agent.get('/api/dashboard').query({ from: `${month}-01`, to: `${month}-${String(daysInMonth).padStart(2, '0')}` });
+    expect(full.body.marketing).toMatchObject({ spend: 300000, leads: 2, citas: 1, revenue: 450000, cpa: 300000, roas: 1.5 });
+    expect(full.body.marketing.campaigns).toEqual([
+      { campaign: 'Promo FB', spend: 300000, leads: 2, citas: 1, revenue: 450000, cpa: 300000, roas: 1.5 },
+    ]);
+
+    // Un solo día: se prorratea la inversión mensual.
+    const day = await agent.get('/api/dashboard').query({ from: today, to: today });
+    expect(day.body.marketing.spend).toBe(Math.round(300000 / daysInMonth));
+
+    // Sin inversión en el período: CPA y ROAS quedan vacíos (no cero).
+    await agent.delete(`/api/ad-spend/${created.body.item.id}`).set('X-CSRF-Token', csrf);
+    const none = await agent.get('/api/dashboard').query({ from: today, to: today });
+    expect(none.body.marketing).toMatchObject({ spend: 0, cpa: null, roas: null, campaigns: [] });
+  });
 });

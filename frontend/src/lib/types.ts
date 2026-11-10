@@ -16,6 +16,7 @@ export type Permission =
   | 'followups:manage'
   | 'dentalink:sync'
   | 'dashboard:read'
+  | 'marketing:manage'
   | 'users:manage'
   | 'quick_replies:use'
   | 'quick_replies:manage'
@@ -48,6 +49,16 @@ export interface SessionResponse {
   };
 }
 
+/** Inversión publicitaria mensual de una campaña (month = "AAAA-MM", amount en CLP). */
+export interface AdSpend {
+  id: string;
+  month: string;
+  campaign: string;
+  amount: number;
+  updatedAt: string;
+  createdByName: string | null;
+}
+
 export interface Lead {
   id: string;
   fullName: string | null;
@@ -68,6 +79,8 @@ export interface Lead {
   consentVersion: string | null;
   doNotContact: boolean;
   appointmentAt: string | null;
+  /** Monto del tratamiento en pesos chilenos (para el ROAS). */
+  treatmentAmount: number | null;
   dentalink: {
     status: 'pendiente' | 'sincronizado' | 'error' | null;
     patientId: string | null;

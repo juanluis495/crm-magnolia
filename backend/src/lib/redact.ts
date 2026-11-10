@@ -39,16 +39,30 @@ export function redactDeep<T>(value: T): { value: T; redacted: boolean } {
 }
 
 /**
- * Detecta si un mensaje saliente por redes de Meta está solicitando el RUT,
- * lo que está prohibido por la política de la clínica y por Meta.
+ * Política para mensajes escritos por WhatsApp/Instagram/Facebook: NO se menciona el RUT.
+ * Enumerar las formas de pedirlo es frágil ("¿me puedes enviar tu RUT?", "mándame tu rut
+ * porfa", "no olvides pasarme tu RUT"...), así que se bloquea toda oración que lo mencione,
+ * salvo las advertencias al paciente ("no compartas tu RUT por este chat"). Una pregunta
+ * nunca cuenta como advertencia ("¿no me pasas tu RUT?"). Para obtener el RUT se usa el
+ * botón «Enviar formulario seguro», cuyo mensaje estándar no pasa por esta regla.
  */
-const RUT_REQUEST = [
-  /\b(env[ií]a(me|nos)?|manda(me|nos)?|ind[ií]ca(me|nos)?|dame|danos|p[aá]sa(me|nos)|comp[aá]rte(me|nos)|escr[ií]be(me|nos)|facil[ií]ta(me|nos)|necesit(o|amos)|requer(imos|imiento)|reg[aá]la(me|nos)|confirma(me|nos)?)\b[^.!?\n]{0,40}\brut\b/i,
-  /\b(cu[aá]l|cual) es (tu|su) rut\b/i,
-  /\btu rut\s*\?/i,
-  /\bsu rut\s*\?/i,
-];
+const RUT_MENTION = /\br\.?\s?u\.?\s?t\.?(?![\p{L}\p{N}])|\brol\s+[uú]nico\b|\bn[uú]mero\s+de\s+(c[eé]dula|carnet)\b/iu;
+/** RUN solo en mayúsculas: "run" en minúsculas es una palabra común en inglés. */
+const RUN_MENTION = /\bR\.?U\.?N\b/u;
+/** Negación seguida directamente (a lo más con pronombres) de un verbo de entregar/pedir. */
+const WARNING =
+  /(?<![\p{L}\p{N}])(no|nunca|jam[aá]s)\s+((te|me|nos|les?|lo|la|se)\s+){0,2}(compart|env[ií]|mand|escrib|pas|entreg|ped|solicit|dej|public|pong)\p{L}*/iu;
 
 export function requestsRut(text: string): boolean {
-  return RUT_REQUEST.some((re) => re.test(text));
+  // Fin de oración: puntuación seguida de espacio (así "R.U.T." no se parte en pedazos) o salto de línea.
+  for (const raw of text.split(/(?<=[.!?])\s+|\n+/)) {
+    const sentence = raw.trim();
+    const mention = RUT_MENTION.exec(sentence) ?? RUN_MENTION.exec(sentence);
+    if (!mention) continue;
+    const question = /[?¿]/.test(sentence);
+    const warning = WARNING.exec(sentence);
+    if (!question && warning && warning.index < mention.index) continue;
+    return true;
+  }
+  return false;
 }

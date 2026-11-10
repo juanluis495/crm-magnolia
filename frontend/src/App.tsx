@@ -6,6 +6,7 @@ import { EmptyState, Spinner } from './components/ui';
 import { AppLayout } from './layout/AppLayout';
 import type { Permission } from './lib/types';
 import { AccountPage } from './pages/AccountPage';
+import { AdSpendPage } from './pages/AdSpendPage';
 import { AuditPage } from './pages/AuditPage';
 import { ConsentPage } from './pages/ConsentPage';
 import { FollowupsPage } from './pages/FollowupsPage';
@@ -54,6 +55,7 @@ function AuthenticatedApp() {
         <Route path="leads/:id" element={<LeadDetailPage />} />
         <Route path="seguimientos" element={<RequirePerm perm="followups:manage"><FollowupsPage /></RequirePerm>} />
         <Route path="dashboard" element={<RequirePerm perm="dashboard:read"><Suspense fallback={<Spinner className="py-20" />}><DashboardPage /></Suspense></RequirePerm>} />
+        <Route path="inversion" element={<RequirePerm perm="marketing:manage"><AdSpendPage /></RequirePerm>} />
         <Route path="usuarios" element={<RequirePerm perm="users:manage"><UsersPage /></RequirePerm>} />
         <Route path="respuestas-rapidas" element={<RequirePerm perm="quick_replies:manage"><QuickRepliesPage /></RequirePerm>} />
         <Route path="privacidad" element={<RequirePerm perm="privacy:manage"><PrivacyPage /></RequirePerm>} />

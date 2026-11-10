@@ -1,0 +1,234 @@
+{
+  "bandeja": {
+    "width": 1440,
+    "height": 900,
+    "marks": [
+      {
+        "n": 1,
+        "label": "Menú principal",
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 900
+      },
+      {
+        "n": 2,
+        "label": "Búsqueda y filtros por canal",
+        "x": 240,
+        "y": 56,
+        "w": 383,
+        "h": 115
+      },
+      {
+        "n": 3,
+        "label": "Lista de conversaciones",
+        "x": 240,
+        "y": 171,
+        "w": 383,
+        "h": 729
+      },
+      {
+        "n": 4,
+        "label": "Conversación",
+        "x": 624,
+        "y": 113,
+        "w": 496,
+        "h": 681.5
+      },
+      {
+        "n": 5,
+        "label": "Cuadro de respuesta",
+        "x": 624,
+        "y": 794.5,
+        "w": 496,
+        "h": 105.5
+      },
+      {
+        "n": 6,
+        "label": "Panel del lead",
+        "x": 1120,
+        "y": 56,
+        "w": 320,
+        "h": 844
+      },
+      {
+        "n": 7,
+        "label": "Notificaciones",
+        "x": 1155.34375,
+        "y": 9.5,
+        "w": 36,
+        "h": 36
+      }
+    ]
+  },
+  "tablero": {
+    "width": 1440,
+    "height": 900,
+    "marks": [
+      {
+        "n": 1,
+        "label": "Búsqueda",
+        "x": 899.5,
+        "y": 91.5,
+        "w": 224,
+        "h": 38
+      },
+      {
+        "n": 2,
+        "label": "Filtro por canal",
+        "x": 1131.5,
+        "y": 91,
+        "w": 154,
+        "h": 39
+      },
+      {
+        "n": 3,
+        "label": "Nuevo lead manual",
+        "x": 1293.5,
+        "y": 92.5,
+        "w": 122.5,
+        "h": 36
+      },
+      {
+        "n": 4,
+        "label": "Columna de estado",
+        "x": 264,
+        "y": 150,
+        "w": 279,
+        "h": 718
+      },
+      {
+        "n": 5,
+        "label": "Tarjeta del lead",
+        "x": 272,
+        "y": 198,
+        "w": 263,
+        "h": 90.5
+      }
+    ]
+  },
+  "ficha": {
+    "width": 1440,
+    "height": 1126,
+    "marks": [
+      {
+        "n": 1,
+        "label": "Encabezado",
+        "x": 264,
+        "y": 112,
+        "w": 1152,
+        "h": 56
+      },
+      {
+        "n": 2,
+        "label": "Datos de contacto",
+        "x": 264,
+        "y": 188,
+        "w": 684.796875,
+        "h": 353
+      },
+      {
+        "n": 3,
+        "label": "Privacidad y consentimiento",
+        "x": 264,
+        "y": 557,
+        "w": 684.796875,
+        "h": 221
+      },
+      {
+        "n": 4,
+        "label": "Derivación a Dentalink",
+        "x": 264,
+        "y": 794,
+        "w": 684.796875,
+        "h": 143
+      },
+      {
+        "n": 5,
+        "label": "Seguimientos",
+        "x": 264,
+        "y": 953,
+        "w": 684.796875,
+        "h": 141
+      },
+      {
+        "n": 6,
+        "label": "Historial",
+        "x": 964.796875,
+        "y": 188,
+        "w": 451.203125,
+        "h": 867.1875
+      }
+    ]
+  },
+  "metricas": {
+    "width": 1200,
+    "height": 1892,
+    "marks": [
+      {
+        "n": 1,
+        "label": "Período",
+        "x": 24,
+        "y": 86,
+        "w": 482.453125,
+        "h": 34
+      },
+      {
+        "n": 2,
+        "label": "Indicadores clave",
+        "x": 24,
+        "y": 140,
+        "w": 1152,
+        "h": 100
+      },
+      {
+        "n": 3,
+        "label": "Inversión, CPA y ROAS",
+        "x": 24,
+        "y": 256,
+        "w": 1152,
+        "h": 100
+      },
+      {
+        "n": 4,
+        "label": "Leads por día",
+        "x": 24,
+        "y": 372,
+        "w": 762.65625,
+        "h": 319
+      },
+      {
+        "n": 5,
+        "label": "Motivos de pérdida",
+        "x": 802.65625,
+        "y": 372,
+        "w": 373.34375,
+        "h": 319
+      },
+      {
+        "n": 6,
+        "label": "Rendimiento por canal",
+        "x": 24,
+        "y": 707,
+        "w": 1152,
+        "h": 493
+      },
+      {
+        "n": 7,
+        "label": "Inversión y retorno por campaña",
+        "x": 24,
+        "y": 1216,
+        "w": 1152,
+        "h": 213
+      },
+      {
+        "n": 8,
+        "label": "Campañas",
+        "x": 24,
+        "y": 1445,
+        "w": 1152,
+        "h": 423
+      }
+    ]
+  }
+}

@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Manual de procedimientos de uso — CRM de captación omnicanal | Odontología Magnolia</title>
+<meta name="author" content="Odontología Magnolia">
+<meta name="description" content="Manual de procedimientos de uso del CRM de captación omnicanal (MAN-CRM-001, versión 1.1).">
+<style>
+:root {
+  --brand: #96305e; --brand-dark: #7c2b50; --brand-deep: #3f1127; --brand-50: #fdf4f8; --brand-100: #fbe8f1; --brand-200: #f6d0e3;
+  --ink: #1c1917; --muted: #57534e; --soft: #78716c; --line: #e7e5e4; --paper: #fafaf9;
+  --ok: #047857; --ok-bg: #ecfdf5; --warn: #b45309; --warn-bg: #fffbeb; --bad: #b91c1c; --bad-bg: #fef2f2; --info: #0369a1; --info-bg: #f0f9ff;
+}
+@page {
+  size: Letter;
+  margin: 23mm 19mm 19mm 19mm;
+  @top-left { content: "CRM Magnolia · Manual de procedimientos de uso"; font-family: 'Segoe UI', sans-serif; font-size: 7.5pt; color: #8a8580; }
+  @top-right { content: "MAN-CRM-001 · Versión 1.1"; font-family: 'Segoe UI', sans-serif; font-size: 7.5pt; color: #8a8580; }
+  @bottom-left { content: "Odontología Magnolia · Documento de uso interno"; font-family: 'Segoe UI', sans-serif; font-size: 7.5pt; color: #8a8580; }
+  @bottom-right { content: "Página " counter(page) " de " counter(pages); font-family: 'Segoe UI', sans-serif; font-size: 7.5pt; color: #57534e; }
+}
+@page cover {
+  margin: 0;
+  @top-left { content: none; } @top-right { content: none; } @bottom-left { content: none; } @bottom-right { content: none; }
+}
+* { box-sizing: border-box; }
+html { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 10pt; line-height: 1.52; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; }
+p { margin: 0 0 7pt; orphans: 3; widows: 3; }
+strong, b { font-weight: 600; }
+a { color: inherit; text-decoration: none; }
+ul, ol { margin: 0 0 8pt; padding-left: 15pt; }
+li { margin: 2pt 0; }
+.ui { font-weight: 600; color: var(--brand-dark); white-space: nowrap; }
+.ui::before { content: "«"; font-weight: 400; color: var(--soft); }
+.ui::after { content: "»"; font-weight: 400; color: var(--soft); }
+.path { font-weight: 600; color: var(--brand-dark); }
+kbd { display: inline-block; font-family: 'Segoe UI', sans-serif; font-size: 8pt; line-height: 1.2; padding: 0.6pt 4pt; border: 0.75pt solid #d6d3d1; border-bottom-width: 1.6pt; border-radius: 3pt; background: #fff; color: var(--ink); }
+code { font-family: Consolas, 'Cascadia Mono', monospace; font-size: 8.8pt; background: var(--paper); border: 0.5pt solid var(--line); border-radius: 2.5pt; padding: 0 2.5pt; }
+
+/* ---------- Títulos ---------- */
+h1 { font-weight: 600; letter-spacing: -0.01em; }
+h1.chapter, h1.front { break-before: page; margin: 0 0 12pt; padding-bottom: 8pt; border-bottom: 1.5pt solid var(--brand); color: var(--brand-deep); font-size: 20pt; line-height: 1.2; }
+h1.chapter .n { display: block; font-size: 9pt; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brand); margin-bottom: 3pt; }
+h2 { font-size: 13pt; font-weight: 600; color: var(--brand-deep); margin: 17pt 0 6pt; break-after: avoid; line-height: 1.3; }
+h2 .n { color: var(--brand); margin-right: 6pt; font-weight: 700; }
+h3 { font-size: 10.5pt; font-weight: 600; margin: 12pt 0 4pt; break-after: avoid; color: var(--ink); }
+.lead-p { font-size: 10.5pt; color: var(--muted); }
+
+/* ---------- Figuras ---------- */
+figure { margin: 10pt 0 14pt; break-inside: avoid; }
+figure .frame { position: relative; border: 0.75pt solid #d6d3d1; border-radius: 5pt; overflow: hidden; background: #fff; }
+figure .frame img { display: block; width: 100%; height: auto; }
+figure.m { width: 72%; margin-left: auto; margin-right: auto; }
+figure.s { width: 56%; margin-left: auto; margin-right: auto; }
+figure.xs { width: 44%; margin-left: auto; margin-right: auto; }
+figure.phone { width: 36%; margin-left: auto; margin-right: auto; }
+figure.phone .frame, figure.phone-side .frame, figure.phone-sm .frame { border-radius: 12pt; border: 3pt solid #292524; }
+.side { display: flex; flex-direction: row-reverse; gap: 16pt; align-items: flex-start; break-inside: avoid; margin: 6pt 0 10pt; }
+.side .side-text { flex: 1; }
+figure.phone-side { width: 33%; flex: none; margin: 0; }
+figure.phone-sm { width: 58%; margin: 10pt 0 0; }
+figcaption { font-size: 8.3pt; color: var(--muted); margin-top: 5pt; line-height: 1.4; }
+figcaption b { color: var(--brand-dark); }
+.pair { display: flex; gap: 12pt; align-items: flex-start; break-inside: avoid; }
+.pair > figure { margin: 6pt 0 10pt; flex: 1; }
+.mk-box { position: absolute; border: 1.4pt solid var(--brand); border-radius: 4pt; pointer-events: none; }
+.mk-num { position: absolute; width: 14pt; height: 14pt; margin: -7pt 0 0 -7pt; border-radius: 50%; background: var(--brand); color: #fff; font-size: 7.8pt; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 1.4pt #fff; }
+ol.legend { list-style: none; padding: 0; margin: 6pt 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2pt 14pt; font-size: 8.6pt; }
+ol.legend li { display: flex; gap: 6pt; align-items: baseline; margin: 0; }
+ol.legend .dot { flex: none; width: 12pt; height: 12pt; border-radius: 50%; background: var(--brand); color: #fff; font-size: 7pt; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; transform: translateY(1.5pt); }
+
+/* ---------- Recuadros ---------- */
+.callout { break-inside: avoid; border: 0.75pt solid; border-left-width: 3.5pt; border-radius: 4pt; padding: 7pt 10pt 6pt; margin: 9pt 0 11pt; font-size: 9.4pt; }
+.callout .t { display: block; font-size: 7.6pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 2pt; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout.important { background: var(--brand-50); border-color: var(--brand-200); border-left-color: var(--brand); }
+.callout.important .t { color: var(--brand); }
+.callout.note { background: var(--info-bg); border-color: #bae6fd; border-left-color: var(--info); }
+.callout.note .t { color: var(--info); }
+.callout.tip { background: var(--ok-bg); border-color: #a7f3d0; border-left-color: var(--ok); }
+.callout.tip .t { color: var(--ok); }
+.callout.dont { background: var(--bad-bg); border-color: #fecaca; border-left-color: var(--bad); }
+.callout.dont .t { color: var(--bad); }
+
+/* ---------- Tablas ---------- */
+table { width: 100%; border-collapse: collapse; font-size: 8.7pt; margin: 5pt 0 10pt; }
+th { background: var(--brand-50); color: var(--brand-deep); text-align: left; font-weight: 600; border-bottom: 1pt solid var(--brand-200); }
+th, td { padding: 3.5pt 6pt; vertical-align: top; }
+td { border-bottom: 0.5pt solid var(--line); }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+td.c, th.c { text-align: center; }
+.yes { color: var(--ok); font-weight: 700; }
+.no { color: #c7c2bd; }
+table.kv th { width: 30%; background: var(--paper); color: var(--muted); border-bottom: 0.5pt solid var(--line); font-weight: 600; }
+table.sign td { height: 34pt; }
+table.dense { font-size: 8.3pt; line-height: 1.38; }
+table.dense th, table.dense td { padding: 2.6pt 5pt; }
+
+/* ---------- Procedimientos ---------- */
+.proc { border: 0.75pt solid #d6d3d1; border-radius: 6pt; margin: 10pt 0 14pt; overflow: hidden; }
+.proc > header { background: var(--brand); color: #fff; padding: 6pt 10pt; display: flex; gap: 8pt; align-items: baseline; break-after: avoid; }
+.proc > header .code { font-size: 8pt; font-weight: 700; letter-spacing: 0.08em; background: rgba(255,255,255,0.18); border-radius: 3pt; padding: 1pt 5pt; }
+.proc > header .title { font-size: 11pt; font-weight: 600; }
+.proc dl { display: grid; grid-template-columns: 1fr 1.2fr 1.6fr; margin: 0; border-bottom: 0.75pt solid var(--line); background: var(--brand-50); break-inside: avoid; break-after: avoid; }
+.proc dl > div { padding: 5pt 10pt; border-right: 0.5pt solid var(--line); }
+.proc dl > div:last-child { border-right: 0; }
+.proc dt { font-size: 7pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand); }
+.proc dd { margin: 1pt 0 0; font-size: 8.8pt; line-height: 1.35; }
+.proc .body { padding: 8pt 10pt 4pt; }
+ol.steps { list-style: none; counter-reset: step; padding: 0; margin: 0 0 6pt; }
+ol.steps > li { counter-increment: step; position: relative; padding-left: 24pt; margin: 0 0 6.5pt; break-inside: avoid; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0.5pt; width: 16pt; height: 16pt; border-radius: 50%; background: var(--brand-100); color: var(--brand-dark); font-weight: 700; font-size: 8.3pt; display: flex; align-items: center; justify-content: center; }
+.result { position: relative; background: var(--ok-bg); border-radius: 4pt; padding: 5pt 8pt 5pt 21pt; margin: 4pt 0 8pt; font-size: 9pt; color: #065f46; break-inside: avoid; }
+.result::before { content: "✓"; font-weight: 700; position: absolute; left: 8.5pt; top: 5pt; }
+
+/* ---------- Estados y canales ---------- */
+.st { display: inline-flex; align-items: center; gap: 4pt; font-size: 8pt; font-weight: 600; padding: 0.5pt 6pt; border-radius: 10pt; border: 0.75pt solid; white-space: nowrap; }
+.st::before { content: ""; width: 4.5pt; height: 4.5pt; border-radius: 50%; background: currentColor; }
+.st.nuevo { color: #3730a3; background: #eef2ff; border-color: #c7d2fe; }
+.st.contactado { color: #92400e; background: #fffbeb; border-color: #fde68a; }
+.st.cita { color: #065f46; background: #ecfdf5; border-color: #a7f3d0; }
+.st.perdido { color: #57534e; background: #f5f5f4; border-color: #e7e5e4; }
+.flow { display: flex; align-items: stretch; gap: 0; margin: 10pt 0 14pt; break-inside: avoid; }
+.flow .step { flex: 1; border: 0.75pt solid var(--brand-200); background: var(--brand-50); border-radius: 5pt; padding: 6pt 7pt; font-size: 8.4pt; line-height: 1.35; }
+.flow .step b { display: block; color: var(--brand-deep); font-size: 8.8pt; margin-bottom: 1pt; }
+.flow .arrow { flex: none; width: 14pt; display: flex; align-items: center; justify-content: center; color: var(--brand); font-weight: 700; font-size: 11pt; }
+.statuses { display: flex; align-items: center; gap: 6pt; flex-wrap: wrap; margin: 6pt 0 10pt; font-size: 9pt; }
+
+/* ---------- Portada ---------- */
+.cover { page: cover; position: relative; width: 215.9mm; height: 279.4mm; overflow: hidden; background: #fff; }
+.cover-top { position: relative; height: 158mm; padding: 22mm 22mm 0; color: #fff; background: linear-gradient(145deg, #5b1d3a 0%, #7c2b50 45%, #96305e 100%); overflow: hidden; }
+.cover-top .deco { position: absolute; right: -38mm; top: -26mm; width: 150mm; opacity: 0.09; }
+.cover-brand { display: flex; align-items: center; gap: 10pt; }
+.cover-brand svg { width: 34pt; height: 34pt; }
+.cover-brand .n1 { font-size: 13pt; font-weight: 600; line-height: 1.1; }
+.cover-brand .n2 { font-size: 8.5pt; opacity: 0.8; letter-spacing: 0.04em; }
+.cover-kicker { margin-top: 23mm; font-size: 9pt; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #f6d0e3; }
+.cover-title { margin-top: 5pt; font-size: 34pt; font-weight: 600; line-height: 1.08; letter-spacing: -0.015em; max-width: 150mm; }
+.cover-sub { margin-top: 10pt; font-size: 12.5pt; line-height: 1.4; color: #fbe8f1; max-width: 140mm; }
+.cover-shot { position: absolute; left: 24mm; right: 24mm; top: 128mm; border-radius: 8pt; overflow: hidden; box-shadow: 0 10pt 30pt rgba(63, 17, 39, 0.28), 0 0 0 0.75pt rgba(0,0,0,0.08); background: #fff; }
+.cover-shot img { display: block; width: 100%; }
+.cover-meta { position: absolute; left: 24mm; right: 24mm; bottom: 16mm; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 0.75pt solid var(--line); padding-top: 8pt; }
+.cover-meta div { font-size: 8.8pt; color: var(--ink); }
+.cover-meta span { display: block; font-size: 6.8pt; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand); margin-bottom: 1pt; }
+
+/* ---------- Índice ---------- */
+.toc { margin: 0; padding: 0; list-style: none; }
+.toc li { margin: 0; }
+.toc a { display: flex; align-items: baseline; gap: 5pt; padding: 1.6pt 0; }
+.toc .l1 > a { font-weight: 600; margin-top: 5.5pt; color: var(--brand-deep); font-size: 10pt; }
+.toc .l2 > a { padding-left: 20pt; font-size: 9.2pt; color: var(--ink); }
+.toc .num { min-width: 16pt; color: var(--brand); font-weight: 600; }
+.toc .l2 .num { min-width: 22pt; font-weight: 400; color: var(--soft); }
+.toc .dots { flex: 1; border-bottom: 0.9pt dotted #c7c2bd; transform: translateY(-3pt); }
+.toc .pg { min-width: 14pt; text-align: right; font-variant-numeric: tabular-nums; }
+.two-col { columns: 2; column-gap: 18pt; }
+.keep { break-inside: avoid; }
+.muted { color: var(--muted); }
+.small { font-size: 8.6pt; }
+hr.sep { border: 0; border-top: 0.75pt solid var(--line); margin: 12pt 0; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+.box { border: 0.75pt solid var(--line); border-radius: 5pt; padding: 8pt 10pt; break-inside: avoid; }
+.box h3 { margin-top: 0; }
+.do li::marker { content: "✓  "; color: var(--ok); font-weight: 700; }
+.dont-list li::marker { content: "✕  "; color: var(--bad); font-weight: 700; }
+.do, .dont-list { padding-left: 14pt; }
+</style>
+</head>
+<body>
+
+<!-- ============================ PORTADA ============================ -->
+<section class="cover">
+  <div class="cover-top">
+    <svg class="deco" viewBox="0 0 64 64" aria-hidden="true"><g fill="#fff"><path d="M32 14c5 6 7 12 0 22-7-10-5-16 0-22z"/><path d="M14 30c8-1 14 2 16 12-11 1-15-5-16-12z"/><path d="M50 30c-8-1-14 2-16 12 11 1 15-5 16-12z"/></g><rect x="30.5" y="40" width="3" height="10" rx="1.5" fill="#fff"/></svg>
+    <div class="cover-brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#fbe8f1"/><g fill="#96305e"><path d="M32 14c5 6 7 12 0 22-7-10-5-16 0-22z"/><path d="M14 30c8-1 14 2 16 12-11 1-15-5-16-12z" opacity=".85"/><path d="M50 30c-8-1-14 2-16 12 11 1 15-5 16-12z" opacity=".85"/></g><rect x="30.5" y="40" width="3" height="10" rx="1.5" fill="#96305e"/></svg>
+      <div><div class="n1">Odontología Magnolia</div><div class="n2">CRM de captación omnicanal</div></div>
+    </div>
+    <div class="cover-kicker">Manual de procedimientos</div>
+    <div class="cover-title">Manual de uso del CRM de captación omnicanal</div>
+    <div class="cover-sub">Guía para el trabajo diario del personal de recepción, administración y odontología: atención de WhatsApp, Instagram, Facebook y sitio web, seguimiento de leads, consentimiento, RUT y derivación a Dentalink.</div>
+  </div>
+  <div class="cover-shot"><img src="img/bandeja.png" alt=""></div>
+  <div class="cover-meta">
+    <div><span>Código</span>MAN-CRM-001</div>
+    <div><span>Versión</span>1.1</div>
+    <div><span>Fecha</span>Noviembre 2026</div>
+    <div><span>Clasificación</span>Uso interno</div>
+  </div>
+</section>
+
+<!-- ============================ CONTROL DEL DOCUMENTO ============================ -->
+<h1 class="front">Control del documento</h1>
+<table class="kv">
+  <tr><th>Título</th><td>Manual de procedimientos de uso — CRM de captación omnicanal</td></tr>
+  <tr><th>Código</th><td>MAN-CRM-001</td></tr>
+  <tr><th>Versión</th><td>1.1</td></tr>
+  <tr><th>Fecha de emisión</th><td>10 de noviembre de 2026</td></tr>
+  <tr><th>Área responsable</th><td>Administración — Odontología Magnolia</td></tr>
+  <tr><th>Destinatarios</th><td>Personal de recepción, administración y odontología con acceso al CRM</td></tr>
+  <tr><th>Clasificación</th><td>Uso interno. No distribuir fuera de la clínica.</td></tr>
+  <tr><th>Normativa de referencia</th><td>Ley 19.628 y Ley 21.719 sobre protección de datos personales; Ley 20.584 sobre derechos y deberes de los pacientes; buenas prácticas ISO/IEC 27001.</td></tr>
+</table>
+
+<h3>Revisión y aprobación</h3>
+<table class="sign">
+  <thead><tr><th style="width:22%">Rol</th><th style="width:30%">Nombre</th><th style="width:28%">Cargo</th><th>Firma y fecha</th></tr></thead>
+  <tr><td>Elaborado por</td><td></td><td></td><td></td></tr>
+  <tr><td>Revisado por</td><td></td><td></td><td></td></tr>
+  <tr><td>Aprobado por</td><td></td><td></td><td></td></tr>
+</table>
+
+<h3>Historial de versiones</h3>
+<table>
+  <thead><tr><th style="width:12%">Versión</th><th style="width:18%">Fecha</th><th>Descripción del cambio</th><th style="width:22%">Autor</th></tr></thead>
+  <tr><td>1.0</td><td>27-09-2026</td><td>Emisión inicial del manual.</td><td></td></tr>
+  <tr><td>1.1</td><td>10-11-2026</td><td>Se agregan el CPA y el ROAS a las métricas, la opción <b>Inversión publicitaria</b> (P-11) y el campo <b>Monto del tratamiento</b> en la ficha del lead. Los procedimientos de administración pasan a numerarse P-12 a P-16.</td><td></td></tr>
+</table>
+
+<h3>Mantención del documento</h3>
+<p>Este manual se revisa al menos una vez al año y cada vez que cambie un procedimiento o una función del sistema. Las copias impresas no se actualizan automáticamente: antes de usar una copia en papel, verifique que corresponda a la versión vigente.</p>
+<div class="callout note"><span class="t">Sobre las imágenes</span><p>Las pantallas de este manual corresponden al sistema real. Los pacientes, teléfonos, RUT y conversaciones que aparecen son ficticios, creados solo para ilustrar los procedimientos. La dirección <code>crm.odontologiamagnolia.cl</code> es un ejemplo: en su lugar se usará el dominio definitivo de la clínica.</p></div>
+
+<!-- ============================ ÍNDICE ============================ -->
+<h1 class="front">Índice</h1>
+<!--TOC-->
+
+<!-- ============================ 1. INTRODUCCIÓN ============================ -->
+<h1 class="chapter">Introducción</h1>
+
+<h2>Objetivo del manual</h2>
+<p>Este manual describe, paso a paso, cómo usar el CRM de captación omnicanal de Odontología Magnolia en el trabajo diario. Explica cómo atender los mensajes que llegan por WhatsApp, Instagram, Facebook y el sitio web; cómo acompañar a cada interesado hasta que agende su hora; cómo registrar su consentimiento y su RUT de forma segura; y cómo derivarlo a Dentalink sin volver a digitar sus datos.</p>
+<p>Su propósito es que todo el equipo trabaje de la misma forma, que ningún interesado quede sin respuesta y que los datos personales de los pacientes se traten conforme a la ley.</p>
+
+<h2>Alcance y destinatarios</h2>
+<p>Aplica a todas las personas con una cuenta en el sistema:</p>
+<ul>
+  <li><b>Recepción:</b> atiende la bandeja, gestiona los leads, envía el formulario seguro, agenda en Dentalink y hace los seguimientos.</li>
+  <li><b>Odontólogos:</b> consultan el historial de contacto de los pacientes derivados antes de atenderlos.</li>
+  <li><b>Administración:</b> además de lo anterior, gestiona usuarios, respuestas rápidas, política de privacidad, métricas y auditoría.</li>
+</ul>
+<p>No incluye la instalación ni la configuración técnica del sistema (servidor, integraciones con Meta y Dentalink, respaldos), que se documentan por separado para el equipo técnico.</p>
+
+<h2>¿Qué hace el CRM?</h2>
+<p>El CRM reúne en una sola pantalla todos los contactos que llegan a la clínica y los acompaña hasta la cita:</p>
+<div class="flow">
+  <div class="step"><b>1. Llega el contacto</b>WhatsApp, Instagram, Facebook o el formulario del sitio web.</div><div class="arrow">›</div>
+  <div class="step"><b>2. Bandeja única</b>El sistema crea el lead y registra canal y campaña automáticamente.</div><div class="arrow">›</div>
+  <div class="step"><b>3. Atención</b>Recepción responde por el mismo canal y programa seguimientos.</div><div class="arrow">›</div>
+  <div class="step"><b>4. Formulario seguro</b>El paciente acepta la política y registra su RUT.</div><div class="arrow">›</div>
+  <div class="step"><b>5. Cita en Dentalink</b>Paciente y cita se crean sin doble digitación.</div>
+</div>
+<p>Todo queda registrado: cada mensaje, cambio de estado y consentimiento aparece en el historial del lead, y las métricas muestran cuántos leads llegan por cada canal y campaña y cuántos terminan en una cita.</p>
+
+<h2>Requisitos de uso</h2>
+<table>
+  <thead><tr><th style="width:28%">Requisito</th><th>Detalle</th></tr></thead>
+  <tr><td>Equipo y navegador</td><td>Computador con una versión actual de Google Chrome, Microsoft Edge o Safari. También funciona en tablet y celular.</td></tr>
+  <tr><td>Conexión</td><td>Acceso a internet. El indicador <span class="ui">En tiempo real</span> confirma que la pantalla se actualiza sola.</td></tr>
+  <tr><td>Celular con app autenticadora</td><td>Google Authenticator o Microsoft Authenticator (gratuitas), para la verificación en dos pasos. Es obligatoria para todo el personal.</td></tr>
+  <tr><td>Credenciales</td><td>Correo de usuario y contraseña temporal, entregados en persona por el administrador del sistema.</td></tr>
+</table>
+
+<h2>Convenciones de este manual</h2>
+<ul>
+  <li>Los nombres de botones, menús y campos se escriben como aparecen en pantalla y entre comillas angulares, por ejemplo <span class="ui">Enviar formulario seguro</span>.</li>
+  <li>Las teclas se muestran así: <kbd>Enter</kbd>, <kbd>Shift</kbd> + <kbd>Enter</kbd>.</li>
+  <li>Cada procedimiento tiene un código (P-01, P-02…), su responsable, cuándo se aplica, el resultado esperado y los pasos numerados.</li>
+</ul>
+<div class="grid2">
+  <div class="callout important" style="margin:0"><span class="t">Importante</span><p>Regla o dato que debe cumplirse siempre.</p></div>
+  <div class="callout note" style="margin:0"><span class="t">Nota</span><p>Información complementaria para entender el funcionamiento.</p></div>
+  <div class="callout tip" style="margin:0"><span class="t">Consejo</span><p>Recomendación para trabajar mejor o más rápido.</p></div>
+  <div class="callout dont" style="margin:0"><span class="t">No hacer</span><p>Acción prohibida por seguridad o por protección de datos.</p></div>
+</div>
+
+<!-- ============================ 2. ROLES ============================ -->
+<h1 class="chapter">Roles y permisos</h1>
+<p class="lead-p">Cada persona ve y puede hacer solo lo que su función requiere (principio de mínimo privilegio). El administrador asigna el rol al crear la cuenta. Si alguien intenta abrir una sección que no corresponde a su rol, el sistema lo impide y deja el intento registrado en la auditoría.</p>
+
+<h2>Perfiles de usuario</h2>
+<table>
+  <thead><tr><th style="width:18%">Rol</th><th style="width:44%">Para qué sirve</th><th>Qué ve en el menú</th></tr></thead>
+  <tr><td><b>Recepcionista</b></td><td>Atiende a los interesados de principio a fin: responde mensajes, gestiona leads, envía el formulario seguro, agenda en Dentalink y hace seguimientos. Ve el RUT enmascarado (por ejemplo <code>••.•••.678-5</code>).</td><td>Bandeja, Leads, Seguimientos.</td></tr>
+  <tr><td><b>Odontólogo</b></td><td>Consulta, en modo de solo lectura, el historial de contacto de los pacientes con cita agendada. Ve los datos de contacto enmascarados.</td><td>Pacientes derivados.</td></tr>
+  <tr><td><b>Administrador</b></td><td>Tiene todas las funciones de recepción y además gestiona usuarios, respuestas rápidas, política de privacidad, derechos de los titulares, métricas, inversión publicitaria y auditoría. Es el único que puede ver el RUT completo.</td><td>Todo lo anterior + Métricas, Inversión publicitaria, Usuarios y roles, Respuestas rápidas, Privacidad, Auditoría.</td></tr>
+</table>
+
+<h2>Matriz de permisos</h2>
+<table>
+  <thead><tr><th>Función</th><th class="c" style="width:16%">Recepcionista</th><th class="c" style="width:16%">Odontólogo</th><th class="c" style="width:16%">Administrador</th></tr></thead>
+  <tr><td>Ver y responder la bandeja</td><td class="c yes">✓</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+  <tr><td>Ver, crear y editar leads (incluido el monto del tratamiento); cambiar su estado</td><td class="c yes">✓</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+  <tr><td>Ver pacientes derivados (solo lectura)</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+  <tr><td>Enviar formulario seguro / registrar consentimiento presencial</td><td class="c yes">✓</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+  <tr><td>Agendar en Dentalink</td><td class="c yes">✓</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+  <tr><td>Programar y cerrar seguimientos</td><td class="c yes">✓</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+  <tr><td>Usar respuestas rápidas</td><td class="c yes">✓</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+  <tr><td>Ver el RUT completo</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+  <tr><td>Métricas de captación, CPA y ROAS</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+  <tr><td>Registrar la inversión publicitaria</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+  <tr><td>Usuarios y roles; respuestas rápidas (crear y editar)</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+  <tr><td>Política de privacidad; exportar y anonimizar datos</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+  <tr><td>Auditoría</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+</table>
+
+<!-- ============================ 3. ACCESO ============================ -->
+<h1 class="chapter">Acceso al sistema</h1>
+<p class="lead-p">El acceso usa dos factores: la contraseña (algo que usted sabe) y un código de la aplicación autenticadora de su celular (algo que usted tiene). Así, aunque alguien conozca su contraseña, no puede entrar sin su celular.</p>
+
+<div class="callout important"><span class="t">Importante: el código no llega por correo</span><p>El código de 6 dígitos <b>no se envía por correo ni por SMS</b>. Lo genera la aplicación autenticadora de su celular y cambia cada 30 segundos. El correo solo funciona como nombre de usuario: el sistema no envía mensajes a esa casilla para iniciar sesión.</p></div>
+
+<h2>Primer ingreso</h2>
+<section class="proc" id="p-01" data-toc="Primer ingreso al sistema">
+  <header><span class="code">P-01</span><span class="title">Primer ingreso al sistema</span></header>
+  <dl><div><dt>Responsable</dt><dd>Cada usuario nuevo</dd></div><div><dt>Cuándo</dt><dd>La primera vez que usa su cuenta, o después de que el administrador reinicia su 2FA</dd></div><div><dt>Resultado</dt><dd>Contraseña personal creada y verificación en dos pasos activa</dd></div></dl>
+  <div class="body">
+    <ol class="steps">
+      <li>Instalar en el celular <b>Google Authenticator</b> o <b>Microsoft Authenticator</b> desde la tienda de aplicaciones.</li>
+      <li>Abrir en el computador la dirección del sistema entregada por el administrador (por ejemplo, <code>https://crm.odontologiamagnolia.cl</code>).</li>
+      <li>Escribir el <b>correo</b> y la <b>contraseña temporal</b> y presionar <span class="ui">Continuar</span>.</li>
+      <li>En la pantalla <span class="ui">Configura la verificación en dos pasos</span>, abrir la aplicación autenticadora, elegir la opción para agregar una cuenta (ícono <b>+</b>) y <b>escanear el código QR</b>. Si la cámara no puede leerlo, usar <span class="ui">¿No puedes escanear? Ver clave manual</span> y escribir la clave en la aplicación.</li>
+      <li>La aplicación mostrará una cuenta llamada <b>Odontología Magnolia</b> con su correo y un código de 6 dígitos. Escribirlo en <span class="ui">Código de 6 dígitos</span> y presionar <span class="ui">Verificar</span>.</li>
+      <li>En <span class="ui">Crea tu contraseña personal</span>, escribir la contraseña temporal, la nueva contraseña y repetirla. Presionar <span class="ui">Guardar y entrar</span>.</li>
+    </ol>
+    <div class="result">El sistema abre la Bandeja (o la lista de Pacientes derivados si su rol es odontólogo).</div>
+  </div>
+</section>
+<div class="pair">
+  <figure id="fig-mfa-configurar" data-img="mfa-configurar"><figcaption>Configuración de la verificación en dos pasos. El código QR de la imagen está difuminado a propósito: el suyo será distinto.</figcaption></figure>
+  <figure id="fig-crear-clave" data-img="crear-clave"><figcaption>Creación de la contraseña personal en el primer ingreso.</figcaption></figure>
+</div>
+<h3>Reglas para la contraseña</h3>
+<ul>
+  <li>Al menos 12 caracteres, o una frase de 16 caracteres o más.</li>
+  <li>Combinar mayúsculas, minúsculas, números y símbolos.</li>
+  <li>No usar palabras obvias como el nombre de la clínica, «magnolia» o el propio correo.</li>
+</ul>
+<div class="callout tip"><span class="t">Consejo</span><p>Una frase fácil de recordar y difícil de adivinar funciona muy bien, por ejemplo: <code>Mi-sonrisa-de-los-jueves-2026</code>.</p></div>
+
+<h2>Ingreso diario</h2>
+<section class="proc" id="p-02" data-toc="Ingreso diario">
+  <header><span class="code">P-02</span><span class="title">Ingreso diario</span></header>
+  <dl><div><dt>Responsable</dt><dd>Todo el personal</dd></div><div><dt>Cuándo</dt><dd>Al comenzar el turno o cuando la sesión expiró</dd></div><div><dt>Resultado</dt><dd>Sesión iniciada de forma segura</dd></div></dl>
+  <div class="body">
+    <ol class="steps">
+      <li>Abrir la dirección del sistema y escribir el <b>correo</b> y la <b>contraseña</b>. Presionar <span class="ui">Continuar</span>.</li>
+      <li>Abrir la aplicación autenticadora del celular y buscar la cuenta <b>Odontología Magnolia</b>.</li>
+      <li>Escribir el código de 6 dígitos que se muestra en ese momento y presionar <span class="ui">Verificar</span>.</li>
+    </ol>
+    <div class="result">El sistema muestra la pantalla principal y el indicador <span class="ui">En tiempo real</span> en verde.</div>
+  </div>
+</section>
+<div class="pair">
+  <figure id="fig-login" data-img="login"><figcaption>Pantalla de inicio de sesión.</figcaption></figure>
+  <figure id="fig-mfa-codigo" data-img="mfa-codigo"><figcaption>Ingreso del código de la aplicación autenticadora.</figcaption></figure>
+</div>
+<div class="callout tip"><span class="t">Si el código es rechazado</span><p>Espere a que la aplicación muestre un código nuevo e inténtelo otra vez: cada código se puede usar una sola vez y vence a los 30 segundos. Si sigue fallando, revise que la fecha y la hora del celular estén en modo automático.</p></div>
+
+<h2>Cierre de sesión y expiración</h2>
+<ul>
+  <li>Para salir, presionar el ícono de salida (puerta con flecha) en la esquina superior derecha.</li>
+  <li>Por seguridad, la sesión se cierra sola tras <b>30 minutos sin actividad</b> y, en cualquier caso, a las <b>12 horas</b>.</li>
+  <li>Cuando usted cambia su contraseña se cierran sus <b>otras</b> sesiones abiertas (en otros equipos). Cuando el administrador cambia su rol o desactiva su cuenta, se cierran todas.</li>
+</ul>
+<div class="callout important"><span class="t">Importante</span><p>En computadores compartidos, cierre siempre la sesión al terminar su turno. Si se aleja del puesto por un momento, bloquee la pantalla con <kbd>Windows</kbd> + <kbd>L</kbd>.</p></div>
+
+<h2>Bloqueo por intentos fallidos</h2>
+<p>Después de <b>5 intentos fallidos</b> (contraseña o código incorrectos), la cuenta se bloquea durante <b>15 minutos</b>. Puede esperar ese tiempo o pedir al administrador que la desbloquee desde <span class="path">Usuarios y roles</span>. Cada bloqueo queda registrado en la auditoría.</p>
+
+<h2>Cambio de contraseña</h2>
+<p>Para cambiarla en cualquier momento, presione su nombre en la esquina superior derecha para abrir <span class="path">Mi cuenta</span>. En la sección <span class="ui">Cambiar contraseña</span>, escriba la contraseña actual y la nueva dos veces. Al guardar, se cierran sus demás sesiones abiertas.</p>
+<figure id="fig-mi-cuenta" data-img="mi-cuenta" class="m"><figcaption>Mi cuenta: datos del usuario, estado de la verificación en dos pasos y cambio de contraseña.</figcaption></figure>
+
+<h2>Pérdida del celular u olvido de la contraseña</h2>
+<table>
+  <thead><tr><th style="width:32%">Situación</th><th>Qué hacer</th></tr></thead>
+  <tr><td>Olvidó su contraseña</td><td>Pida al administrador <span class="ui">Restablecer contraseña</span>. Recibirá en persona una contraseña temporal y deberá crear una nueva al ingresar.</td></tr>
+  <tr><td>Cambió de celular o borró la aplicación</td><td>Pida al administrador <span class="ui">Reiniciar 2FA</span>. En su siguiente ingreso aparecerá un nuevo código QR para vincular la aplicación (procedimiento P-01).</td></tr>
+  <tr><td>Perdió el celular o se lo robaron</td><td>Avise <b>de inmediato</b> al administrador para reiniciar su 2FA y revisar la auditoría. Cambie su contraseña apenas recupere el acceso.</td></tr>
+</table>
+
+<!-- ============================ 4. PANTALLA PRINCIPAL ============================ -->
+<h1 class="chapter">La pantalla principal</h1>
+
+<h2>Partes de la pantalla</h2>
+<p>Al ingresar se abre la <b>Bandeja</b>, donde llegan los mensajes de todos los canales. La pantalla tiene estas partes:</p>
+<figure id="fig-bandeja" data-img="bandeja" data-marks="bandeja"><figcaption>Pantalla principal (Bandeja) con una conversación abierta.</figcaption></figure>
+<table>
+  <thead><tr><th style="width:5%">N°</th><th style="width:25%">Parte</th><th>Para qué sirve</th></tr></thead>
+  <tr><td class="c">1</td><td>Menú principal</td><td>Acceso a las secciones que permite su rol.</td></tr>
+  <tr><td class="c">2</td><td>Búsqueda y filtros</td><td>Buscar por nombre, teléfono o correo; filtrar por canal o por mensajes no leídos.</td></tr>
+  <tr><td class="c">3</td><td>Lista de conversaciones</td><td>Todas las conversaciones, la más reciente primero, con su estado, campaña y mensajes sin leer.</td></tr>
+  <tr><td class="c">4</td><td>Conversación</td><td>Mensajes de la conversación seleccionada, agrupados por día.</td></tr>
+  <tr><td class="c">5</td><td>Cuadro de respuesta</td><td>Escribir y enviar la respuesta por el mismo canal del paciente.</td></tr>
+  <tr><td class="c">6</td><td>Panel del lead</td><td>Datos del interesado, estado, consentimiento y RUT, y accesos rápidos (seguimiento, WhatsApp, ficha).</td></tr>
+  <tr><td class="c">7</td><td>Notificaciones</td><td>Avisos del sistema: leads nuevos, formularios completados, seguimientos vencidos, citas creadas.</td></tr>
+</table>
+<p>En la barra superior también se ven el indicador <span class="ui">En tiempo real</span>, su nombre y rol (acceso a <span class="path">Mi cuenta</span>) y el botón para cerrar sesión. Si el indicador cambia a <span class="ui">Reconectando…</span>, revise la conexión a internet y, si persiste, recargue la página con <kbd>F5</kbd>.</p>
+
+<h2>Menú principal</h2>
+<table>
+  <thead><tr><th style="width:24%">Opción</th><th>Contenido</th><th style="width:22%">Roles</th></tr></thead>
+  <tr><td><b>Bandeja</b></td><td>Conversaciones de WhatsApp, Instagram, Facebook y sitio web.</td><td>Recepción, Administración</td></tr>
+  <tr><td><b>Leads</b></td><td>Tablero con todos los leads por estado y su ficha.</td><td>Recepción, Administración</td></tr>
+  <tr><td><b>Pacientes derivados</b></td><td>Pacientes con cita agendada, en modo de solo lectura.</td><td>Odontólogo</td></tr>
+  <tr><td><b>Seguimientos</b></td><td>Recordatorios pendientes, vencidos y completados.</td><td>Recepción, Administración</td></tr>
+  <tr><td><b>Métricas</b></td><td>Indicadores de captación y conversión por canal y campaña, y retorno de la publicidad (CPA y ROAS).</td><td>Administración</td></tr>
+  <tr><td><b>Inversión publicitaria</b></td><td>Gasto mensual en publicidad de cada campaña, con el que se calculan el CPA y el ROAS.</td><td>Administración</td></tr>
+  <tr><td><b>Usuarios y roles</b></td><td>Cuentas del personal y sus permisos.</td><td>Administración</td></tr>
+  <tr><td><b>Respuestas rápidas</b></td><td>Plantillas de texto para la bandeja.</td><td>Administración</td></tr>
+  <tr><td><b>Privacidad</b></td><td>Política de privacidad vigente y sus versiones.</td><td>Administración</td></tr>
+  <tr><td><b>Auditoría</b></td><td>Registro de todas las acciones realizadas en el sistema.</td><td>Administración</td></tr>
+</table>
+
+<h2>Uso en tablet o celular</h2>
+<p>El sistema se adapta a pantallas pequeñas. En tablet o celular el menú se abre con el botón <b>☰</b> de la esquina superior izquierda. En la bandeja se muestra primero la lista y, al elegir una conversación, la conversación completa. El panel del lead se abre con el botón de panel lateral junto al nombre del paciente.</p>
+
+<!-- ============================ 5. RUTINA DIARIA ============================ -->
+<h1 class="chapter">Rutina diaria recomendada</h1>
+<p class="lead-p">Esta rutina asegura que ningún interesado quede sin respuesta. Cada respuesta rápida aumenta la probabilidad de que la persona agende, y el tiempo de primera respuesta se mide en las métricas de la clínica.</p>
+
+<h2>Inicio de la jornada</h2>
+<ol class="steps">
+  <li>Ingresar al sistema (P-02) y confirmar que el indicador diga <span class="ui">En tiempo real</span>.</li>
+  <li>Revisar la campana de <b>Notificaciones</b> y atender los avisos pendientes.</li>
+  <li>Abrir <span class="path">Seguimientos</span> con los filtros <span class="ui">Asignados a mí</span> y <span class="ui">Pendientes</span>. Atender primero los <b>vencidos</b>, que aparecen en rojo.</li>
+  <li>En la <span class="path">Bandeja</span>, marcar <span class="ui">No leídos</span> y responder las conversaciones pendientes, empezando por las más antiguas.</li>
+</ol>
+
+<h2>Durante el día</h2>
+<ul>
+  <li>Responder cada mensaje nuevo lo antes posible. Las notificaciones y el contador de no leídos avisan en el momento.</li>
+  <li>Mantener actualizado el estado de cada lead (capítulo 7).</li>
+  <li>Cuando el interesado quiera agendar, enviar el <b>formulario seguro</b> (P-07). Cuando lo complete, <b>agendar en Dentalink</b> (P-09).</li>
+  <li>Cada vez que quede algo pendiente (una llamada, una confirmación, una respuesta del paciente), <b>programar un seguimiento</b> (P-10).</li>
+</ul>
+
+<h2>Cierre de la jornada</h2>
+<ol class="steps">
+  <li>Verificar que no queden conversaciones sin leer.</li>
+  <li>Revisar que los seguimientos del día estén completados o reprogramados.</li>
+  <li>Programar un seguimiento para cada lead que no respondió y aún no tiene cita.</li>
+  <li>Cerrar la sesión.</li>
+</ol>
+<div class="callout tip"><span class="t">Consejo</span><p>Un lead sin cita siempre debería tener un próximo paso programado. Así nadie queda olvidado en el tablero.</p></div>
+
+<!-- ============================ 6. BANDEJA ============================ -->
+<h1 class="chapter">Bandeja omnicanal</h1>
+
+<h2>Cómo llegan los mensajes</h2>
+<p>Los mensajes y formularios llegan solos a la bandeja, sin digitar nada. Cuando escribe una persona nueva, el sistema crea automáticamente su <b>lead</b> con estado <span class="st nuevo">Nuevo</span>. También registra el canal y, si llegó por un anuncio, la campaña. El personal recibe una notificación <span class="ui">Nuevo lead desde WhatsApp</span> (o el canal que corresponda).</p>
+<p>Si la persona ya existe (mismo teléfono o correo), el mensaje se agrega a su lead: no se crean duplicados.</p>
+<table>
+  <thead><tr><th style="width:18%">Canal</th><th>Qué llega</th><th style="width:34%">Cómo se responde</th></tr></thead>
+  <tr><td><b>WhatsApp</b></td><td>Mensajes, incluidos los que llegan desde anuncios «Click to WhatsApp».</td><td>Por WhatsApp, desde la bandeja.</td></tr>
+  <tr><td><b>Instagram</b></td><td>Mensajes directos y formularios de anuncios (Lead Ads).</td><td>Mensajes: por Instagram. Formularios: ver 6.6.</td></tr>
+  <tr><td><b>Facebook</b></td><td>Mensajes de Messenger y formularios de anuncios (Lead Ads).</td><td>Mensajes: por Messenger. Formularios: ver 6.6.</td></tr>
+  <tr><td><b>Sitio web</b></td><td>Formulario de contacto del sitio de la clínica.</td><td>Por correo electrónico, si la persona dejó uno.</td></tr>
+</table>
+
+<h2>Buscar y filtrar conversaciones</h2>
+<ul>
+  <li><b>Buscar:</b> escriba parte del nombre, teléfono o correo en el buscador de la parte superior de la lista.</li>
+  <li><b>Filtrar por canal:</b> use los botones <span class="ui">Todos</span>, <span class="ui">WhatsApp</span>, <span class="ui">Instagram</span>, <span class="ui">Facebook</span> o <span class="ui">Web</span>.</li>
+  <li><b>Pendientes:</b> marque <span class="ui">No leídos</span> para ver solo las conversaciones con mensajes sin leer.</li>
+  <li>Al final de la lista, <span class="ui">Cargar más conversaciones</span> muestra las más antiguas.</li>
+</ul>
+<p>Cada conversación de la lista muestra el nombre, hace cuánto llegó el último mensaje, un extracto, el número de mensajes sin leer, el estado del lead, la etiqueta <b>Formulario</b> cuando corresponde y la campaña de origen. El ícono junto a la inicial indica el canal.</p>
+
+<h2>Responder un mensaje</h2>
+<section class="proc" id="p-03" data-toc="Responder un mensaje">
+  <header><span class="code">P-03</span><span class="title">Responder un mensaje</span></header>
+  <dl><div><dt>Responsable</dt><dd>Recepción</dd></div><div><dt>Cuándo</dt><dd>Cada vez que llega un mensaje</dd></div><div><dt>Resultado</dt><dd>Paciente atendido por su mismo canal y lead actualizado</dd></div></dl>
+  <div class="body">
+    <ol class="steps">
+      <li>En la lista, seleccionar la conversación. Se marca automáticamente como leída.</li>
+      <li>Leer los mensajes. Si hace falta más contexto, presionar <span class="ui">Cargar mensajes anteriores</span> o revisar el panel del lead.</li>
+      <li>Escribir la respuesta en el cuadro inferior. Para hacer un salto de línea, usar <kbd>Shift</kbd> + <kbd>Enter</kbd>. Para insertar una plantilla, usar las respuestas rápidas (P-04).</li>
+      <li>Presionar <kbd>Enter</kbd> o el botón <span class="ui">Enviar</span>. La respuesta sale por el mismo canal por el que escribió el paciente.</li>
+      <li>Revisar el estado del mensaje enviado (tabla siguiente).</li>
+    </ol>
+    <div class="result">Si el lead estaba <span class="st nuevo">Nuevo</span>, pasa automáticamente a <span class="st contactado">Contactado</span> y se registra el tiempo de primera respuesta.</div>
+  </div>
+</section>
+<table>
+  <thead><tr><th style="width:32%">Indicador bajo el mensaje enviado</th><th>Significado</th></tr></thead>
+  <tr><td>✓ (un visto)</td><td>Enviado.</td></tr>
+  <tr><td>✓✓ (dos vistos)</td><td>Entregado al paciente.</td></tr>
+  <tr><td>✓✓ en celeste</td><td>Leído por el paciente.</td></tr>
+  <tr><td>Mensaje en rojo con ícono de alerta</td><td>No se pudo entregar. Debajo aparece el motivo (ver 6.6).</td></tr>
+</table>
+<p>Los mensajes enviados muestran además el nombre de quien respondió y la hora. Así el equipo sabe quién atendió cada conversación.</p>
+
+<h2>Respuestas rápidas</h2>
+<section class="proc" id="p-04" data-toc="Usar una respuesta rápida">
+  <header><span class="code">P-04</span><span class="title">Usar una respuesta rápida</span></header>
+  <dl><div><dt>Responsable</dt><dd>Recepción</dd></div><div><dt>Cuándo</dt><dd>Preguntas frecuentes: precios, horarios, ubicación, agendamiento</dd></div><div><dt>Resultado</dt><dd>Respuesta estándar, rápida y sin errores</dd></div></dl>
+  <div class="body">
+    <ol class="steps">
+      <li>En el cuadro de respuesta, escribir <kbd>/</kbd> seguido del inicio del atajo, por ejemplo <code>/pre</code>.</li>
+      <li>Elegir la plantilla en la lista con las flechas <kbd>↑</kbd> <kbd>↓</kbd> o con el mouse.</li>
+      <li>Presionar <kbd>Enter</kbd> o <kbd>Tab</kbd> para insertar el texto.</li>
+      <li>Revisar y personalizar el texto si es necesario (por ejemplo, agregar el nombre del paciente). Presionar <kbd>Enter</kbd> para enviar.</li>
+    </ol>
+  </div>
+</section>
+<figure id="fig-respuestas-rapidas" data-img="respuestas-rapidas" class="m"><figcaption>Al escribir «/» aparecen las respuestas rápidas que coinciden con el texto.</figcaption></figure>
+<p>Respuestas rápidas configuradas inicialmente (el administrador puede cambiarlas, capítulo 13):</p>
+<table>
+  <thead><tr><th style="width:17%">Atajo</th><th style="width:26%">Título</th><th>Texto</th></tr></thead>
+  <tr><td><code>/precio</code></td><td>Precios de evaluación</td><td>La evaluación de ortodoncia tiene un valor de $XX.XXX e incluye diagnóstico y plan de tratamiento. ¿Te gustaría agendar una hora?</td></tr>
+  <tr><td><code>/horario</code></td><td>Horario de atención</td><td>Atendemos de lunes a viernes de 9:00 a 19:00 hrs y sábados de 9:00 a 13:00 hrs.</td></tr>
+  <tr><td><code>/ubicacion</code></td><td>Ubicación</td><td>Estamos en Av. Ejemplo 1234, oficina 56, Providencia (a pasos del metro). ¡Te esperamos!</td></tr>
+  <tr><td><code>/agendar</code></td><td>Invitar a agendar</td><td>¡Perfecto! Para agendar tu hora te enviaremos un formulario seguro de la clínica. Por tu seguridad, no compartas datos personales como tu RUT por este chat.</td></tr>
+</table>
+<div class="callout note"><span class="t">Nota</span><p>Los valores y la dirección de las plantillas iniciales son de ejemplo. El administrador debe reemplazarlos por los datos reales antes de usar el sistema.</p></div>
+
+<h2>Adjuntos</h2>
+<p>Las fotos, audios, videos y documentos PDF que envían los pacientes aparecen dentro de la conversación. Mientras se descargan se muestra <span class="ui">Descargando adjunto…</span>. Las imágenes se abren en grande al hacer clic y los PDF se descargan.</p>
+<ul>
+  <li>Los adjuntos se guardan <b>cifrados</b> y se eliminan automáticamente a los <b>90 días</b>. Después se ve el aviso <span class="ui">Adjunto eliminado por la política de retención</span>.</li>
+  <li>Por seguridad, solo se aceptan imágenes, audios, videos y PDF de hasta 10 MB. Si llega otro tipo de archivo, se muestra un aviso y el archivo no se guarda.</li>
+</ul>
+<div class="callout dont"><span class="t">No hacer</span><p>No descargue adjuntos de pacientes en equipos personales ni los reenvíe por otros medios. Si un paciente envía exámenes o fotografías clínicas, pídale que los traiga a su hora: la información clínica se gestiona en Dentalink, no en el CRM.</p></div>
+
+<h2>Reglas de mensajería</h2>
+<table>
+  <thead><tr><th style="width:26%">Situación</th><th style="width:37%">Qué muestra el sistema</th><th>Qué hacer</th></tr></thead>
+  <tr><td><b>Pasaron más de 24 horas</b> desde el último mensaje del paciente por WhatsApp</td><td>Aviso: <i>«Han pasado más de 24 h desde el último mensaje del paciente: WhatsApp solo permite plantillas aprobadas.»</i></td><td>Usar <span class="ui">Iniciar WhatsApp (plantilla)</span> en el panel del lead. Cuando el paciente responda, se puede volver a escribir libremente.</td></tr>
+  <tr><td><b>Lead de formulario</b> (anuncios de Instagram/Facebook o formulario web sin correo)</td><td>En lugar del cuadro de respuesta aparece un aviso de que el lead no tiene un chat abierto.</td><td>Contactarlo con <span class="ui">Iniciar WhatsApp (plantilla)</span> o por teléfono.</td></tr>
+  <tr><td><b>Paciente con «No contactar»</b></td><td>Aviso: <i>«El paciente pidió no ser contactado.»</i> No se pueden enviar mensajes.</td><td>Respetar la decisión del paciente (ver 7.7).</td></tr>
+  <tr><td><b>Mensaje no entregado</b></td><td>El mensaje aparece en rojo con el motivo. También aparece el aviso <i>«El mensaje no se pudo entregar»</i>.</td><td>Leer el motivo, corregir (por ejemplo, la ventana de 24 h) y volver a intentar.</td></tr>
+</table>
+<figure id="fig-lead-formulario" data-img="lead-formulario" class="m"><figcaption>Lead que llegó por un formulario de anuncio: no tiene un chat abierto para responder.</figcaption></figure>
+
+<h2>Protección del RUT en la mensajería</h2>
+<p>Por política de la clínica, por las normas de Meta y por la Ley 21.719, <b>el RUT nunca se solicita ni se recibe por WhatsApp, Instagram o Facebook</b>. El sistema aplica esta regla automáticamente:</p>
+<ul>
+  <li><b>Bloquea</b> cualquier mensaje escrito por el personal que pida o mencione el RUT en esos canales, en cualquiera de sus formas («envíame tu RUT», «¿me pasas tu rut?», «tu RUT por favor», etc.). Solo se permiten advertencias al paciente del tipo «no compartas tu RUT por este chat».</li>
+  <li><b>Bloquea</b> en todos los canales cualquier mensaje que contenga un número de RUT.</li>
+  <li>Si un <b>paciente</b> escribe su RUT, el sistema lo <b>oculta antes de guardarlo</b> («[RUT oculto por privacidad]»), agrega un aviso en la conversación y notifica al equipo con <span class="ui">Se ocultó un RUT recibido por redes sociales</span>.</li>
+</ul>
+<div class="pair">
+  <figure id="fig-rut-bloqueado" data-img="rut-bloqueado"><figcaption>Mensaje bloqueado por mencionar el RUT: no se envía al paciente.</figcaption></figure>
+  <figure id="fig-rut-oculto" data-img="rut-oculto"><figcaption>RUT enviado por un paciente: queda oculto y se agrega un aviso.</figcaption></figure>
+</div>
+<div class="callout important"><span class="t">Qué hacer cuando se necesita el RUT</span><p>Use siempre el botón <span class="ui">Enviar formulario seguro</span> (procedimiento P-07). El sistema envía al paciente un mensaje estándar con un enlace personal, y el RUT se ingresa en un sitio protegido de la clínica. Si un paciente envió su RUT por chat, no se lo pida de nuevo por ese medio: envíele el formulario seguro.</p></div>
+
+<!-- ============================ 7. LEADS ============================ -->
+<h1 class="chapter">Gestión de leads</h1>
+
+<h2>Qué es un lead</h2>
+<p>Un <b>lead</b> es una persona interesada en atenderse en la clínica que todavía no agenda su hora. Se crea automáticamente cuando escribe por un canal o completa un formulario, o manualmente cuando el contacto llega por otra vía (P-06). El sistema registra por sí solo el <b>canal</b> y la <b>campaña</b> de origen (por ejemplo, el anuncio «Brackets Septiembre»), por lo que no es necesario digitarlos.</p>
+
+<h2>Estados del lead</h2>
+<div class="statuses"><span class="st nuevo">Nuevo</span> → <span class="st contactado">Contactado</span> → <span class="st cita">Cita agendada</span> <span class="muted">·</span> <span class="muted">en cualquier momento:</span> <span class="st perdido">Perdido</span></div>
+<table>
+  <thead><tr><th style="width:18%">Estado</th><th>Significado</th><th style="width:34%">Cómo cambia</th></tr></thead>
+  <tr><td><span class="st nuevo">Nuevo</span></td><td>Llegó y todavía no se le ha respondido.</td><td>Automático al crearse el lead.</td></tr>
+  <tr><td><span class="st contactado">Contactado</span></td><td>El equipo ya le respondió y está en conversación.</td><td>Automático al enviar la primera respuesta o la plantilla de WhatsApp. También se puede cambiar a mano.</td></tr>
+  <tr><td><span class="st cita">Cita agendada</span></td><td>Tiene una cita creada en Dentalink.</td><td>Automático al completar la derivación a Dentalink (P-09).</td></tr>
+  <tr><td><span class="st perdido">Perdido</span></td><td>No concretó la cita.</td><td>Manual, con motivo obligatorio (7.6).</td></tr>
+</table>
+<p>Cada cambio de estado queda en el <b>historial</b> del lead con la fecha y la persona que lo hizo, o la indicación «Automático».</p>
+
+<h2>Tablero de leads</h2>
+<p>La opción <span class="path">Leads</span> muestra un tablero con una columna por estado y el número de leads de cada una. Cada tarjeta muestra el nombre, el canal, la campaña y el tiempo desde el último cambio de estado. Cuando corresponde, muestra también el motivo de consulta, el responsable, la marca <b>Consentimiento</b>, el motivo de pérdida o la fecha de la cita.</p>
+<figure id="fig-tablero" data-img="tablero" data-marks="tablero" class="m"><figcaption>Tablero de leads.</figcaption></figure>
+<section class="proc" id="p-05" data-toc="Cambiar el estado de un lead">
+  <header><span class="code">P-05</span><span class="title">Cambiar el estado de un lead</span></header>
+  <dl><div><dt>Responsable</dt><dd>Recepción</dd></div><div><dt>Cuándo</dt><dd>Cada vez que la situación del lead cambia</dd></div><div><dt>Resultado</dt><dd>Estado actualizado y registrado en el historial</dd></div></dl>
+  <div class="body">
+    <ol class="steps">
+      <li>En <span class="path">Leads</span>, <b>arrastrar la tarjeta</b> hasta la columna del nuevo estado y soltarla.</li>
+      <li>Si la columna es <span class="st perdido">Perdido</span>, completar el motivo en la ventana que aparece (7.6).</li>
+      <li>Otra forma: abrir la ficha o el panel del lead en la bandeja y elegir el estado en el selector <span class="ui">Estado</span>.</li>
+    </ol>
+    <div class="result">La tarjeta cambia de columna para todo el equipo al mismo tiempo, y el cambio queda en el historial.</div>
+  </div>
+</section>
+<ul>
+  <li>Para abrir la <b>ficha</b> de un lead, haga clic en su tarjeta (o selecciónela con <kbd>Tab</kbd> y presione <kbd>Enter</kbd>).</li>
+  <li>El buscador acepta nombre, teléfono o <b>RUT completo con guion</b> (por ejemplo <code>12.345.678-5</code>). El selector filtra por canal.</li>
+  <li>Cada columna muestra los 100 leads con movimiento más reciente. Use el buscador para encontrar los demás.</li>
+</ul>
+
+<h2>Crear un lead manualmente</h2>
+<section class="proc" id="p-06" data-toc="Crear un lead manualmente">
+  <header><span class="code">P-06</span><span class="title">Crear un lead manualmente</span></header>
+  <dl><div><dt>Responsable</dt><dd>Recepción</dd></div><div><dt>Cuándo</dt><dd>Contactos que no llegaron por los canales conectados (llamada telefónica, visita)</dd></div><div><dt>Resultado</dt><dd>Lead registrado en estado Nuevo</dd></div></dl>
+  <div class="body">
+    <ol class="steps">
+      <li>En <span class="path">Leads</span>, presionar <span class="ui">Nuevo lead</span>.</li>
+      <li>Completar <span class="ui">Nombre completo</span> y al menos uno de estos datos: <span class="ui">Teléfono</span> o <span class="ui">Correo</span>.</li>
+      <li>Elegir el <span class="ui">Canal de origen</span> (el medio por el que la persona conoció o contactó a la clínica), el <span class="ui">Motivo de consulta</span> y, si corresponde, la <span class="ui">Campaña</span>.</li>
+      <li>Presionar <span class="ui">Crear lead</span>. El sistema abre su ficha.</li>
+    </ol>
+  </div>
+</section>
+<figure id="fig-nuevo-lead" data-img="nuevo-lead" class="m"><figcaption>Creación manual de un lead.</figcaption></figure>
+<div class="callout dont"><span class="t">No hacer</span><p>No escriba el RUT ni información clínica en ningún campo del lead. El RUT se registra solo con el formulario seguro o de forma presencial (capítulo 8).</p></div>
+
+<h2>Ficha del lead</h2>
+<p>La ficha reúne toda la información del lead. Se abre desde el tablero, desde <span class="ui">Ver ficha completa →</span> en el panel de la bandeja o desde el enlace <span class="ui">Ficha</span> de la conversación.</p>
+<figure id="fig-ficha" data-img="ficha" data-marks="ficha"><figcaption>Ficha de un lead que ya tiene cita agendada.</figcaption></figure>
+<table>
+  <thead><tr><th style="width:5%">N°</th><th style="width:26%">Sección</th><th>Contenido y acciones</th></tr></thead>
+  <tr><td class="c">1</td><td>Encabezado</td><td>Nombre, canal, estado, campaña, fecha de creación y tiempo de la primera respuesta. Botón <span class="ui">Bandeja</span> y selector de estado.</td></tr>
+  <tr><td class="c">2</td><td>Datos de contacto</td><td>Nombre, teléfono, correo, campaña, motivo de consulta, responsable y monto del tratamiento. Al modificar un dato aparecen <span class="ui">Guardar</span> y <span class="ui">Descartar</span>. Incluye el interruptor <span class="ui">No contactar</span>.</td></tr>
+  <tr><td class="c">3</td><td>Privacidad y consentimiento</td><td>Estado del consentimiento (versión y fecha), RUT enmascarado, <span class="ui">Enviar formulario seguro</span> y <span class="ui">Registrar presencial</span>.</td></tr>
+  <tr><td class="c">4</td><td>Derivación a Dentalink</td><td>Agendar la cita o ver la cita ya creada (capítulo 9).</td></tr>
+  <tr><td class="c">5</td><td>Seguimientos</td><td>Recordatorios del lead: <span class="ui">Programar seguimiento</span> y <span class="ui">Completar</span>.</td></tr>
+  <tr><td class="c">6</td><td>Historial</td><td>Línea de tiempo con estados, mensajes, seguimientos y consentimientos, con fecha y autor.</td></tr>
+</table>
+<div class="callout important"><span class="t">Motivo de consulta</span><p>Registre solo una categoría general: Ortodoncia, Evaluación general, Limpieza, Estética, Implantes, Urgencia u Otro. Nunca escriba diagnósticos, síntomas ni tratamientos en el CRM.</p></div>
+<p><b>Asignar un responsable:</b> en <span class="ui">Responsable</span>, elija a la persona a cargo del lead y presione <span class="ui">Guardar</span>. Esa persona recibirá las notificaciones del lead, como el formulario completado o sus seguimientos.</p>
+<p><b>Registrar el monto del tratamiento:</b> cuando el paciente acepte el presupuesto o pague su tratamiento, escriba el valor en pesos en <span class="ui">Monto del tratamiento (CLP)</span> y presione <span class="ui">Guardar</span>. Los puntos de miles se agregan solos. Con estos montos las métricas calculan el ROAS de cada campaña (13.1); si no se registran, el retorno de la publicidad se verá más bajo de lo real. Si el monto cambia (por ejemplo, el paciente agrega otro tratamiento), corríjalo en el mismo campo.</p>
+<figure id="fig-monto-tratamiento" data-img="monto-tratamiento" class="s"><figcaption>Monto del tratamiento en los datos de contacto del lead.</figcaption></figure>
+<div class="callout dont"><span class="t">No hacer</span><p>Anote solo el monto. No escriba en el CRM qué tratamiento se realizará ni detalles clínicos: esa información corresponde a la ficha clínica en Dentalink.</p></div>
+
+<h2>Marcar un lead como perdido</h2>
+<p>Cuando la persona decide no atenderse o deja de responder, elija <span class="st perdido">Perdido</span> en el selector de estado, o arrastre su tarjeta a esa columna. Se abrirá una ventana para indicar el motivo:</p>
+<div class="pair" style="align-items:center">
+  <figure id="fig-marcar-perdido" data-img="marcar-perdido"><figcaption>El motivo de pérdida es obligatorio.</figcaption></figure>
+  <div style="flex:1.05">
+    <table>
+      <thead><tr><th>Motivos de pérdida</th></tr></thead>
+      <tr><td>Precio</td></tr><tr><td>No responde</td></tr><tr><td>Eligió otra clínica</td></tr><tr><td>Fuera de cobertura / ubicación</td></tr><tr><td>No está interesado</td></tr><tr><td>Otro</td></tr>
+    </table>
+  </div>
+</div>
+<p>Elija el motivo, agregue un comentario si aporta (sin información clínica) y presione <span class="ui">Marcar perdido</span>. Los motivos alimentan el gráfico <b>Motivos de pérdida</b> de las métricas. Si la persona vuelve a escribir más adelante, cambie el estado a <span class="st contactado">Contactado</span>.</p>
+<div class="callout note"><span class="t">Retención de datos</span><p>Los leads que permanecen en estado Perdido por más de 12 meses se anonimizan automáticamente: se eliminan sus datos personales y solo se conservan las estadísticas.</p></div>
+
+<h2>Derecho de oposición: «No contactar»</h2>
+<p>Si una persona pide que no la contacten más, active el interruptor <span class="ui">No contactar (el paciente ejerció su derecho de oposición)</span> en <b>Datos de contacto</b>. Desde ese momento el sistema bloquea cualquier mensaje hacia ella, incluido el formulario seguro. Si además pide que se eliminen sus datos, informe al administrador (13.6).</p>
+
+<!-- ============================ 8. CONSENTIMIENTO Y RUT ============================ -->
+<h1 class="chapter">Consentimiento y RUT</h1>
+
+<h2>Principios</h2>
+<p>Para registrar a una persona como paciente y agendar en Dentalink se necesitan su <b>RUT</b> y su <b>consentimiento</b> para tratar sus datos, conforme a la política de privacidad vigente. El sistema asegura que:</p>
+<ul>
+  <li>El RUT se recibe <b>solo</b> por el formulario seguro de la clínica o de forma presencial, nunca por redes sociales.</li>
+  <li>El RUT se guarda <b>cifrado</b> y el personal lo ve enmascarado (<code>••.•••.678-5</code>). Solo el administrador puede ver el número completo, y queda registrado cada vez que lo hace.</li>
+  <li>Queda evidencia del consentimiento: versión de la política, fecha, medio (formulario o presencial) y, en el formulario, dirección IP y navegador.</li>
+</ul>
+
+<h2>Enviar el formulario seguro</h2>
+<section class="proc" id="p-07" data-toc="Enviar el formulario seguro (consentimiento y RUT)">
+  <header><span class="code">P-07</span><span class="title">Enviar el formulario seguro (consentimiento y RUT)</span></header>
+  <dl><div><dt>Responsable</dt><dd>Recepción</dd></div><div><dt>Cuándo</dt><dd>Cuando el interesado quiere agendar su hora</dd></div><div><dt>Resultado</dt><dd>Consentimiento aceptado y RUT registrado de forma segura</dd></div></dl>
+  <div class="body">
+    <ol class="steps">
+      <li>En el panel del lead (bandeja) o en su ficha, presionar <span class="ui">Enviar formulario seguro</span>.</li>
+      <li>El sistema genera un <b>enlace personal de un solo uso</b>, válido por <b>72 horas</b>, y lo envía automáticamente por el chat del paciente (o por correo, si llegó por el sitio web) con un mensaje estándar.</li>
+      <li>Revisar la ventana de confirmación. Si el enlace no pudo enviarse (por ejemplo, un lead sin chat ni correo), presionar <span class="ui">Copiar</span> y compartirlo por otro medio oficial de la clínica.</li>
+      <li>Esperar la notificación <span class="ui">Paciente completó el formulario seguro</span>. El panel del lead mostrará <i>Aceptado (v1.1) · RUT ••.•••.210-K</i>.</li>
+    </ol>
+    <div class="result">El lead queda listo para agendar en Dentalink (P-09).</div>
+  </div>
+</section>
+<figure id="fig-enlace-formulario" data-img="enlace-formulario" class="m"><figcaption>Enlace del formulario seguro generado y enviado por el chat del paciente.</figcaption></figure>
+<ul>
+  <li>Si el paciente perdió el enlace o este venció, use <span class="ui">Reenviar formulario seguro</span>. Al generar un enlace nuevo, el anterior deja de funcionar.</li>
+  <li>Si el RUT ingresado coincide con el de otro lead, el sistema avisa con <span class="ui">Posible lead duplicado</span>. Revise si se trata de la misma persona e informe al administrador.</li>
+</ul>
+
+<h2>Lo que ve el paciente</h2>
+<div class="side">
+  <figure id="fig-formulario-paciente" data-img="formulario-paciente" class="phone-side"><figcaption>Formulario seguro en el celular del paciente.</figcaption></figure>
+  <div class="side-text">
+    <p>El paciente abre el enlace en su celular, en un sitio propio de la clínica. En el formulario encuentra:</p>
+    <ul>
+      <li>Un saludo con su nombre y la explicación de por qué se le pide el RUT: es la única vía en que la clínica lo solicita.</li>
+      <li>El texto completo de la política de privacidad vigente.</li>
+      <li>El campo <b>Tu RUT</b>, que valida el dígito verificador mientras escribe.</li>
+      <li>La casilla de aceptación y el botón <span class="ui">Enviar de forma segura</span>.</li>
+    </ul>
+    <p>Al enviar, el paciente ve una confirmación y el equipo recibe la notificación <span class="ui">Paciente completó el formulario seguro</span>.</p>
+    <figure id="fig-formulario-listo" data-img="formulario-listo" class="phone-sm"><figcaption>Confirmación que recibe el paciente al enviar el formulario.</figcaption></figure>
+  </div>
+</div>
+
+<h2>Consentimiento presencial</h2>
+<section class="proc" id="p-08" data-toc="Registrar el consentimiento presencial">
+  <header><span class="code">P-08</span><span class="title">Registrar el consentimiento presencial</span></header>
+  <dl><div><dt>Responsable</dt><dd>Recepción</dd></div><div><dt>Cuándo</dt><dd>El paciente está en la clínica y firmó la política de privacidad impresa</dd></div><div><dt>Resultado</dt><dd>Consentimiento y RUT registrados sin usar el formulario en línea</dd></div></dl>
+  <div class="body">
+    <ol class="steps">
+      <li>Entregar al paciente la política de privacidad <b>vigente</b> impresa (la versión se indica en la ventana) y pedirle que la lea y firme.</li>
+      <li>En la ficha del lead, sección <b>Privacidad y consentimiento</b>, presionar <span class="ui">Registrar presencial</span>.</li>
+      <li>Escribir el <span class="ui">RUT del paciente</span>. El sistema valida el dígito verificador.</li>
+      <li>Marcar <span class="ui">Confirmo que el paciente leyó y firmó la política de privacidad vigente</span> y presionar <span class="ui">Registrar</span>.</li>
+      <li>Archivar el documento firmado según el procedimiento de la clínica.</li>
+    </ol>
+  </div>
+</section>
+<figure id="fig-consentimiento-presencial" data-img="consentimiento-presencial" class="s"><figcaption>Registro del consentimiento presencial.</figcaption></figure>
+
+<h2>Visualización del RUT</h2>
+<p>En la ficha y en el panel del lead el RUT aparece enmascarado; se ven solo los últimos dígitos. El administrador puede verlo completo con el ícono del ojo: se muestra durante 30 segundos, se oculta solo y la lectura queda registrada en la auditoría (13.7).</p>
+
+<!-- ============================ 9. DENTALINK ============================ -->
+<h1 class="chapter">Derivación a Dentalink</h1>
+<p class="lead-p">La derivación crea el paciente y su cita directamente en Dentalink, el software clínico de la clínica, con los datos que ya están en el CRM. No es necesario volver a digitarlos.</p>
+
+<h2>Requisitos previos</h2>
+<p>El lead debe tener el <b>consentimiento aceptado</b> y el <b>RUT registrado</b>, ya sea por el formulario seguro (P-07) o de forma presencial (P-08). Si falta alguno, la sección <b>Derivación a Dentalink</b> de la ficha lo indica y el botón para agendar no aparece.</p>
+
+<h2>Agendar la cita</h2>
+<section class="proc" id="p-09" data-toc="Agendar la cita en Dentalink">
+  <header><span class="code">P-09</span><span class="title">Agendar la cita en Dentalink</span></header>
+  <dl><div><dt>Responsable</dt><dd>Recepción</dd></div><div><dt>Cuándo</dt><dd>El paciente eligió fecha y hora, y ya completó el formulario seguro</dd></div><div><dt>Resultado</dt><dd>Paciente y cita creados en Dentalink; lead en «Cita agendada»</dd></div></dl>
+  <div class="body">
+    <ol class="steps">
+      <li>Abrir la ficha del lead y, en <b>Derivación a Dentalink</b>, presionar <span class="ui">Agendar en Dentalink</span>.</li>
+      <li>Revisar <span class="ui">Nombres</span> y <span class="ui">Apellidos</span>: el sistema los propone a partir del nombre del lead y pueden corregirse.</li>
+      <li>Indicar <span class="ui">Fecha</span>, <span class="ui">Hora</span> y <span class="ui">Duración (min)</span>.</li>
+      <li>Elegir <span class="ui">Odontólogo(a)</span>, <span class="ui">Sucursal</span> y <span class="ui">Sillón</span>. Estas listas vienen directamente de Dentalink.</li>
+      <li>Si hace falta, agregar un <span class="ui">Comentario</span> administrativo (sin información clínica).</li>
+      <li>Presionar <span class="ui">Crear paciente y cita</span>.</li>
+    </ol>
+    <div class="result">La ficha muestra «Cita creada en Dentalink» con la fecha y los identificadores. El lead pasa automáticamente a «Cita agendada» y quien derivó recibe una notificación.</div>
+  </div>
+</section>
+<figure id="fig-agendar-dentalink" data-img="agendar-dentalink" class="s"><figcaption>Datos de la cita que se crea en Dentalink.</figcaption></figure>
+<figure id="fig-dentalink-ok" data-img="dentalink-ok" class="s"><figcaption>Derivación completada: paciente y cita creados en Dentalink.</figcaption></figure>
+<div class="callout note"><span class="t">Nota</span><p>Si el paciente ya existe en Dentalink (mismo RUT), el sistema reutiliza su ficha en lugar de crear una nueva.</p></div>
+
+<h2>Si la derivación falla</h2>
+<table>
+  <thead><tr><th style="width:32%">Qué se ve</th><th>Qué significa y qué hacer</th></tr></thead>
+  <tr><td><i>Sincronizando con Dentalink…</i></td><td>Dentalink no respondió a tiempo. El sistema <b>reintenta automáticamente</b>. No es necesario hacer nada más; al terminar llegará una notificación.</td></tr>
+  <tr><td>Mensaje en rojo y botón <span class="ui">Reintentar derivación</span></td><td>Dentalink rechazó los datos (por ejemplo, un horario ocupado). Lea el mensaje, corrija los datos y presione <span class="ui">Reintentar derivación</span>. También llega la notificación <span class="ui">No se pudo crear la cita en Dentalink</span>.</td></tr>
+  <tr><td><i>Ya hay una derivación en curso para este lead.</i></td><td>Ya se había enviado una derivación. Espere a que termine antes de volver a intentar.</td></tr>
+</table>
+<p>Si el problema persiste, informe al administrador.</p>
+
+<h2>Cambios y cancelaciones</h2>
+<p>El CRM crea la cita, pero <b>no modifica ni anula citas</b>. Los cambios de fecha, las anulaciones y la ficha clínica se gestionan directamente en Dentalink.</p>
+
+<!-- ============================ 10. SEGUIMIENTOS ============================ -->
+<h1 class="chapter">Seguimientos y recordatorios</h1>
+
+<h2>Programar un seguimiento</h2>
+<section class="proc" id="p-10" data-toc="Programar y cerrar un seguimiento">
+  <header><span class="code">P-10</span><span class="title">Programar y cerrar un seguimiento</span></header>
+  <dl><div><dt>Responsable</dt><dd>Recepción</dd></div><div><dt>Cuándo</dt><dd>Cada vez que queda una acción pendiente con un lead</dd></div><div><dt>Resultado</dt><dd>Recordatorio con fecha, nota y responsable</dd></div></dl>
+  <div class="body">
+    <ol class="steps">
+      <li>En el panel del lead (bandeja) o en su ficha, presionar <span class="ui">Programar seguimiento</span>.</li>
+      <li>Indicar <span class="ui">Fecha y hora del recordatorio</span> (por defecto, mañana a las 10:00).</li>
+      <li>Escribir en <span class="ui">Nota</span> qué hay que hacer, por ejemplo: «Llamar para confirmar interés en evaluación».</li>
+      <li>Elegir el <span class="ui">Responsable</span> y presionar <span class="ui">Guardar</span>.</li>
+      <li>Cuando la acción esté hecha, presionar <span class="ui">Completar</span> en la ficha o en la página de seguimientos.</li>
+    </ol>
+  </div>
+</section>
+<figure id="fig-programar-seguimiento" data-img="programar-seguimiento" class="s"><figcaption>Programar un seguimiento.</figcaption></figure>
+
+<h2>Revisar y cerrar seguimientos</h2>
+<p>La opción <span class="path">Seguimientos</span> muestra los recordatorios. Tiene dos filtros: el responsable (<span class="ui">Asignados a mí</span> o <span class="ui">Todos</span>) y el estado (<span class="ui">Pendientes</span>, <span class="ui">Completados</span> o <span class="ui">Todos</span>). Los <b>vencidos</b> aparecen en rojo con la indicación «Vencido hace…», y el encabezado indica cuántos hay.</p>
+<figure id="fig-seguimientos" data-img="seguimientos"><figcaption>Seguimientos pendientes: los vencidos se destacan en rojo.</figcaption></figure>
+<ul>
+  <li>Haga clic en el nombre para abrir la ficha del lead.</li>
+  <li><span class="ui">Completar</span> marca el seguimiento como realizado. El botón <b>✕</b> lo cancela cuando ya no aplica.</li>
+</ul>
+
+<h2>Recordatorios automáticos</h2>
+<p>Cuando llega la fecha de un seguimiento, el responsable recibe la notificación <span class="ui">Seguimiento pendiente: [nombre del lead]</span> con la nota. Si el seguimiento no tiene responsable, la notificación llega a todo el equipo de recepción y administración.</p>
+
+<!-- ============================ 11. NOTIFICACIONES ============================ -->
+<h1 class="chapter">Notificaciones</h1>
+
+<h2>Panel de notificaciones</h2>
+<p>La campana de la barra superior muestra en un círculo el número de notificaciones sin leer. Al presionarla se abre el panel. Al hacer clic en una notificación, esta se marca como leída y se abre la conversación o la ficha relacionada. <span class="ui">Marcar todas como leídas</span> limpia el contador. Además, los avisos importantes aparecen unos segundos en la esquina inferior derecha de la pantalla.</p>
+<figure id="fig-notificaciones" data-img="notificaciones" class="xs"><figcaption>Panel de notificaciones.</figcaption></figure>
+
+<h2>Tipos de notificación</h2>
+<table>
+  <thead><tr><th style="width:34%">Notificación</th><th style="width:22%">Quién la recibe</th><th>Acción esperada</th></tr></thead>
+  <tr><td>Nuevo lead desde [canal]</td><td>Recepción y administración</td><td>Responder lo antes posible (P-03).</td></tr>
+  <tr><td>Se ocultó un RUT recibido por redes sociales</td><td>Recepción y administración</td><td>Enviar el formulario seguro (P-07).</td></tr>
+  <tr><td>Paciente completó el formulario seguro</td><td>El responsable del lead (o todo el equipo)</td><td>Agendar en Dentalink (P-09).</td></tr>
+  <tr><td>Posible lead duplicado</td><td>Recepción y administración</td><td>Revisar si es la misma persona e informar al administrador.</td></tr>
+  <tr><td>Seguimiento pendiente: [nombre]</td><td>El responsable del seguimiento</td><td>Realizar la acción y presionar «Completar» (P-10).</td></tr>
+  <tr><td>Cita creada en Dentalink</td><td>Quien hizo la derivación</td><td>Confirmar la hora con el paciente.</td></tr>
+  <tr><td>No se pudo crear la cita en Dentalink</td><td>Quien hizo la derivación</td><td>Revisar el error y reintentar (9.3).</td></tr>
+</table>
+
+<!-- ============================ 12. ODONTÓLOGO ============================ -->
+<h1 class="chapter">Módulo del odontólogo</h1>
+<p class="lead-p">El odontólogo puede conocer el contexto de cada paciente antes de atenderlo: cómo llegó, qué consultó y qué se le respondió. No puede modificar datos ni enviar mensajes. La ficha clínica (diagnósticos, tratamientos, evolución) permanece en Dentalink, conforme a la Ley 20.584: el CRM no almacena información clínica.</p>
+
+<h2>Pacientes derivados</h2>
+<p>La opción <span class="path">Pacientes derivados</span> lista los leads con cita agendada. Muestra el paciente, la fecha de la cita, el motivo de consulta, el canal y el estado. El buscador permite encontrar a un paciente por su nombre.</p>
+<figure id="fig-pacientes-derivados" data-img="pacientes-derivados"><figcaption>Vista del odontólogo: pacientes con cita agendada.</figcaption></figure>
+
+<h2>Ficha en modo de solo lectura</h2>
+<p>Al hacer clic en un paciente se abre su ficha en modo de solo lectura. Muestra los datos de contacto <b>enmascarados</b>, el motivo de consulta, la fecha de la cita y el historial completo de contacto con la clínica.</p>
+<figure id="fig-ficha-odontologo" data-img="ficha-odontologo" class="s"><figcaption>Ficha vista por el odontólogo: teléfono enmascarado e historial de contacto.</figcaption></figure>
+
+<!-- ============================ 13. ADMINISTRACIÓN ============================ -->
+<h1 class="chapter">Administración del sistema</h1>
+<p class="lead-p">Funciones disponibles solo para el rol Administrador.</p>
+
+<h2>Métricas de captación</h2>
+<p>La opción <span class="path">Métricas</span> muestra los resultados de los leads <b>creados en el período</b> elegido. Use los botones <span class="ui">7 días</span>, <span class="ui">30 días</span> o <span class="ui">90 días</span>, o indique fechas exactas.</p>
+<figure id="fig-metricas" data-img="metricas" data-marks="metricas" class="m"><figcaption>Métricas de captación de los últimos 30 días.</figcaption></figure>
+<table>
+  <thead><tr><th style="width:30%">Indicador</th><th>Cómo se calcula y para qué sirve</th></tr></thead>
+  <tr><td>Leads captados</td><td>Leads creados en el período, por cualquier canal.</td></tr>
+  <tr><td>Citas agendadas</td><td>Leads del período que llegaron a «Cita agendada».</td></tr>
+  <tr><td>Conversión a cita</td><td>Citas agendadas ÷ leads captados. Es el indicador principal de efectividad.</td></tr>
+  <tr><td>1ª respuesta (mediana)</td><td>Tiempo típico entre el primer mensaje del paciente y la primera respuesta del equipo (también se muestra el promedio). Mientras más bajo, mejor.</td></tr>
+  <tr><td>Perdidos</td><td>Leads marcados como perdidos y su porcentaje sobre el total.</td></tr>
+  <tr><td>Inversión publicitaria</td><td>Gasto en publicidad del período, según lo registrado en <span class="path">Inversión publicitaria</span> (13.2). Si el período no cubre un mes completo, el gasto de ese mes se reparte por días: por ejemplo, 10 días de un mes de 30 cuentan un tercio de lo invertido.</td></tr>
+  <tr><td>CPA (costo por cita)</td><td>Inversión ÷ citas agendadas de las campañas con inversión. Indica cuánto cuesta conseguir una cita con publicidad. Mientras más bajo, mejor.</td></tr>
+  <tr><td>ROAS (retorno)</td><td>Montos de tratamiento de los leads de esas campañas ÷ inversión. Un ROAS de 3x significa que cada $1 invertido trajo $3 en tratamientos; bajo 1x, la publicidad costó más de lo que generó.</td></tr>
+  <tr><td>Gráficos y tablas</td><td>Leads por día, motivos de pérdida, leads y conversión por canal (con tiempo de respuesta por canal), inversión y retorno por campaña (inversión, leads, citas, CPA, ingresos y ROAS de cada una) y campañas con más leads.</td></tr>
+</table>
+<div class="callout important"><span class="t">Qué entra en el CPA y el ROAS</span><p>Solo se consideran las campañas con inversión registrada en el período; los leads que llegan sin campaña (contactos directos) no se cuentan. Para que el cálculo sea correcto, la campaña debe tener el mismo nombre en <span class="path">Inversión publicitaria</span> y en los leads, y recepción debe registrar el monto del tratamiento en la ficha (7.5). Mientras falten montos, el ROAS se verá más bajo de lo real.</p></div>
+<div class="callout tip"><span class="t">Cómo usarlas</span><p>Compare canales y campañas para decidir dónde invertir en publicidad: priorice las campañas con CPA bajo y ROAS alto, y revise las que quedan bajo 1x. Si predomina un motivo de pérdida (por ejemplo, «Precio»), revise la oferta o el mensaje. Si el tiempo de primera respuesta sube, refuerce la atención de la bandeja en esos horarios.</p></div>
+
+<h2>Inversión publicitaria</h2>
+<p>En <span class="path">Inversión publicitaria</span> se registra cuánto se gastó en cada campaña cada mes. Con esos montos, <span class="path">Métricas</span> calcula el CPA y el ROAS (13.1).</p>
+<section class="proc" id="p-11" data-toc="Registrar la inversión publicitaria">
+  <header><span class="code">P-11</span><span class="title">Registrar la inversión publicitaria</span></header>
+  <dl><div><dt>Responsable</dt><dd>Administrador</dd></div><div><dt>Cuándo</dt><dd>Primeros días de cada mes, con el gasto del mes anterior. Durante el mes se puede anotar lo gastado a la fecha y actualizarlo al cierre</dd></div><div><dt>Resultado</dt><dd>CPA y ROAS actualizados en Métricas</dd></div></dl>
+  <div class="body">
+    <ol class="steps">
+      <li>Obtener el gasto de cada campaña en la plataforma de anuncios (Administrador de anuncios de Meta, Google Ads u otra).</li>
+      <li>En <span class="path">Inversión publicitaria</span>, presionar <span class="ui">Registrar inversión</span>.</li>
+      <li>Elegir el <span class="ui">Mes</span>.</li>
+      <li>En <span class="ui">Campaña</span>, escribir el nombre tal como aparece en los leads. Al escribir, el sistema sugiere las campañas conocidas; no importan las mayúsculas.</li>
+      <li>Escribir el <span class="ui">Monto invertido (CLP)</span> y presionar <span class="ui">Guardar</span>.</li>
+      <li>Repetir con cada campaña del mes y revisar el resultado en <span class="path">Métricas</span>.</li>
+    </ol>
+  </div>
+</section>
+<figure id="fig-registrar-inversion" data-img="registrar-inversion" class="s"><figcaption>Registro de la inversión de una campaña en un mes.</figcaption></figure>
+<p>Lo registrado queda en una lista agrupada por mes, con el total mensual. El lápiz corrige un monto y el basurero lo elimina. Cada campaña admite un solo registro por mes: si ya existe, el sistema lo avisa y basta con editarlo. Si una misma campaña se publica en Facebook e Instagram, registre el gasto total una sola vez; los leads de ambas redes se suman a esa campaña.</p>
+<figure id="fig-inversion" data-img="inversion" class="m"><figcaption>Inversión publicitaria registrada por mes y campaña.</figcaption></figure>
+
+<h2>Usuarios y roles</h2>
+<figure id="fig-usuarios" data-img="usuarios"><figcaption>Usuarios y roles: rol, estado de seguridad, último ingreso y acciones.</figcaption></figure>
+<p>La columna <b>Seguridad</b> muestra <i>2FA activo</i> o <i>2FA pendiente</i>, y además <i>Clave temporal</i>, <i>Bloqueado</i> o <i>Desactivado</i> cuando corresponde. Las acciones de cada fila son:</p>
+<table>
+  <thead><tr><th style="width:30%">Acción (ícono)</th><th>Efecto</th></tr></thead>
+  <tr><td>Selector de <b>Rol</b></td><td>Cambia el rol. Las sesiones abiertas del usuario se cierran.</td></tr>
+  <tr><td>Candado abierto — Desbloquear</td><td>Aparece solo si la cuenta está bloqueada por intentos fallidos.</td></tr>
+  <tr><td>Llave — Restablecer contraseña</td><td>Genera una contraseña temporal que <b>se muestra una sola vez</b>.</td></tr>
+  <tr><td>Escudo tachado — Reiniciar 2FA</td><td>Desvincula la aplicación autenticadora. En su siguiente ingreso, el usuario verá un QR nuevo.</td></tr>
+  <tr><td><span class="ui">Desactivar</span> / <span class="ui">Activar</span></td><td>Bloquea o restituye el acceso. Al desactivar se cierran sus sesiones de inmediato.</td></tr>
+</table>
+<section class="proc" id="p-12" data-toc="Crear una cuenta de usuario">
+  <header><span class="code">P-12</span><span class="title">Crear una cuenta de usuario</span></header>
+  <dl><div><dt>Responsable</dt><dd>Administrador</dd></div><div><dt>Cuándo</dt><dd>Ingreso de una persona al equipo</dd></div><div><dt>Resultado</dt><dd>Cuenta con el rol adecuado y contraseña temporal entregada</dd></div></dl>
+  <div class="body">
+    <ol class="steps">
+      <li>En <span class="path">Usuarios y roles</span>, presionar <span class="ui">Nuevo usuario</span>.</li>
+      <li>Completar <span class="ui">Nombre completo</span> y <span class="ui">Correo</span>, y elegir el <span class="ui">Rol</span>. Bajo el selector se describe qué puede hacer cada rol.</li>
+      <li>Presionar <span class="ui">Crear usuario</span>. El sistema muestra una <b>contraseña temporal una sola vez</b>.</li>
+      <li>Entregar la contraseña temporal <b>en persona</b> junto con este manual. En su primer ingreso, el usuario deberá cambiarla y activar la verificación en dos pasos (P-01).</li>
+    </ol>
+  </div>
+</section>
+<figure id="fig-nuevo-usuario" data-img="nuevo-usuario" class="s"><figcaption>Creación de una cuenta de usuario.</figcaption></figure>
+<div class="callout important"><span class="t">Egreso de personal</span><p>Cuando una persona deja la clínica, presione <span class="ui">Desactivar</span> en su fila el mismo día. No elimine ni comparta cuentas: cada acción del sistema debe poder atribuirse a una persona. Un administrador no puede cambiar su propio rol ni desactivarse a sí mismo.</p></div>
+
+<h2>Respuestas rápidas</h2>
+<section class="proc" id="p-13" data-toc="Crear o modificar una respuesta rápida">
+  <header><span class="code">P-13</span><span class="title">Crear o modificar una respuesta rápida</span></header>
+  <dl><div><dt>Responsable</dt><dd>Administrador</dd></div><div><dt>Cuándo</dt><dd>Nuevas preguntas frecuentes, cambios de precios, horarios o dirección</dd></div><div><dt>Resultado</dt><dd>Plantilla disponible para todo el equipo con «/»</dd></div></dl>
+  <div class="body">
+    <ol class="steps">
+      <li>En <span class="path">Respuestas rápidas</span>, presionar <span class="ui">Nueva respuesta</span> (o el lápiz de una existente para editarla).</li>
+      <li>Escribir el <span class="ui">Atajo</span> (por ejemplo <code>/indicaciones</code>), el <span class="ui">Título</span> y el <span class="ui">Texto</span>.</li>
+      <li>Dejar marcada la opción <span class="ui">Activa</span> y guardar.</li>
+    </ol>
+  </div>
+</section>
+<figure id="fig-respuestas-rapidas-admin" data-img="respuestas-rapidas-admin" class="m"><figcaption>Lista de respuestas rápidas: atajo, título y texto, con los botones para editar y eliminar.</figcaption></figure>
+<figure id="fig-nueva-respuesta" data-img="nueva-respuesta" class="s"><figcaption>Nueva respuesta rápida.</figcaption></figure>
+<p>Las respuestas inactivas no aparecen en la bandeja. El basurero elimina una respuesta de forma definitiva. Nunca incluya solicitudes de RUT en una plantilla: el sistema bloquearía su envío por redes sociales.</p>
+
+<h2>Política de privacidad</h2>
+<p>La opción <span class="path">Privacidad</span> muestra la política vigente, que es la que acepta cada paciente en el formulario seguro. También muestra el historial de versiones y las medidas de protección activas.</p>
+<figure id="fig-privacidad" data-img="privacidad" class="m"><figcaption>Política de privacidad vigente e historial de versiones.</figcaption></figure>
+<section class="proc" id="p-14" data-toc="Publicar una nueva versión de la política de privacidad">
+  <header><span class="code">P-14</span><span class="title">Publicar una nueva versión de la política de privacidad</span></header>
+  <dl><div><dt>Responsable</dt><dd>Administrador, con visto bueno legal</dd></div><div><dt>Cuándo</dt><dd>Cambios en el tratamiento de datos o en la normativa</dd></div><div><dt>Resultado</dt><dd>Nueva versión vigente; las anteriores quedan como evidencia</dd></div></dl>
+  <div class="body">
+    <ol class="steps">
+      <li>Obtener el texto aprobado por la asesoría legal de la clínica.</li>
+      <li>Presionar <span class="ui">Nueva versión</span>. El sistema propone el siguiente número de versión (por ejemplo, 1.2) y copia el texto vigente.</li>
+      <li>Actualizar <span class="ui">Título</span> y <span class="ui">Texto de la política</span> y presionar <span class="ui">Publicar</span>.</li>
+    </ol>
+    <div class="result">Los formularios nuevos muestran la nueva versión. Los pacientes que ya aceptaron conservan el registro de la versión que aceptaron.</div>
+  </div>
+</section>
+<div class="callout important"><span class="t">Antes de operar con pacientes reales</span><p>La versión 1.1 instalada es una <b>plantilla</b> que cubre los deberes de información de la Ley 21.719. Debe completarse con los datos de la clínica (razón social, RUT, dirección y correo de contacto para privacidad) y ser <b>revisada por un abogado</b> antes de su uso.</p></div>
+
+<h2>Derechos de los titulares</h2>
+<p>La Ley 21.719 otorga a las personas los derechos de acceso, rectificación, supresión, oposición, portabilidad y bloqueo de sus datos. En la ficha de cada lead, el administrador tiene además la sección <b>Derechos del titular (Ley 21.719)</b>:</p>
+<div class="pair">
+  <figure id="fig-derechos" data-img="derechos"><figcaption>Derechos del titular: exportación y anonimización.</figcaption></figure>
+  <figure id="fig-revelar-rut" data-img="revelar-rut"><figcaption>RUT completo visible por 30 segundos (solo administrador; queda registrado).</figcaption></figure>
+</div>
+<section class="proc" id="p-15" data-toc="Atender una solicitud de derechos del titular">
+  <header><span class="code">P-15</span><span class="title">Atender una solicitud de derechos del titular</span></header>
+  <dl><div><dt>Responsable</dt><dd>Administrador</dd></div><div><dt>Cuándo</dt><dd>Una persona solicita acceder a sus datos, corregirlos, eliminarlos u oponerse a su uso</dd></div><div><dt>Resultado</dt><dd>Solicitud resuelta y registrada en la auditoría</dd></div></dl>
+  <div class="body">
+    <ol class="steps">
+      <li>Verificar la identidad de quien hace la solicitud, según el procedimiento de la clínica, y registrar la fecha en que se recibió.</li>
+      <li>Buscar el lead en <span class="path">Leads</span> (nombre, teléfono o RUT completo) y abrir su ficha.</li>
+      <li>Aplicar la acción que corresponda según la tabla siguiente.</li>
+      <li>Responder a la persona dentro del plazo legal. Ante dudas sobre plazos o alcances, consultar a la asesoría legal.</li>
+    </ol>
+  </div>
+</section>
+<table>
+  <thead><tr><th style="width:24%">Derecho</th><th>Acción en el sistema</th></tr></thead>
+  <tr><td>Acceso y portabilidad</td><td><span class="ui">Exportar datos (JSON)</span>: descarga todos los datos del lead (contacto, mensajes, estados, consentimientos y seguimientos).</td></tr>
+  <tr><td>Rectificación</td><td>Corregir los datos en <b>Datos de contacto</b> y presionar <span class="ui">Guardar</span>.</td></tr>
+  <tr><td>Oposición</td><td>Activar <span class="ui">No contactar</span> (7.7).</td></tr>
+  <tr><td>Supresión</td><td><span class="ui">Anonimizar</span>: elegir el motivo y confirmar con <span class="ui">Anonimizar definitivamente</span>. Se eliminan nombre, teléfono, correo, RUT, conversaciones y adjuntos. Solo se conservan datos estadísticos (canal, campaña, estado). <b>No se puede deshacer.</b></td></tr>
+</table>
+
+<h2>Auditoría</h2>
+<p>La opción <span class="path">Auditoría</span> registra quién hizo qué, cuándo y desde dónde (dirección IP). Incluye ingresos (exitosos y fallidos), lecturas de ficha y de RUT, cambios de datos, consentimientos, mensajes, derivaciones, cambios de usuarios y accesos denegados. El registro <b>no se puede modificar ni borrar</b>: cada entrada se encadena con la anterior mediante una huella criptográfica (hash), de modo que cualquier alteración se detecta.</p>
+<figure id="fig-auditoria" data-img="auditoria" class="m"><figcaption>Registro de auditoría con la verificación de integridad realizada.</figcaption></figure>
+<section class="proc" id="p-16" data-toc="Revisión mensual de la auditoría">
+  <header><span class="code">P-16</span><span class="title">Revisión mensual de la auditoría</span></header>
+  <dl><div><dt>Responsable</dt><dd>Administrador</dd></div><div><dt>Cuándo</dt><dd>Una vez al mes y ante cualquier sospecha de incidente</dd></div><div><dt>Resultado</dt><dd>Accesos revisados e integridad del registro verificada</dd></div></dl>
+  <div class="body">
+    <ol class="steps">
+      <li>Presionar <span class="ui">Verificar integridad</span>. Debe aparecer <i>«Integridad verificada: N registros sellados sin alteraciones»</i>.</li>
+      <li>Filtrar por <span class="ui">Lectura de RUT</span> y revisar que cada lectura tenga una razón válida.</li>
+      <li>Filtrar por <span class="ui">Accesos denegados</span> y por <span class="ui">Autenticación</span> para detectar intentos anómalos (muchos fallos, horarios inusuales). Las filas en rojo corresponden a accesos denegados o intentos fallidos. Las filas en ámbar corresponden a lecturas de RUT.</li>
+      <li>Si la verificación muestra una <b>alerta de cadena rota</b> o se detecta un acceso sospechoso, activar el procedimiento ante incidentes (14.2).</li>
+    </ol>
+  </div>
+</section>
+<p>Los filtros disponibles son: tipo de acción (Autenticación, Lectura de RUT, Leads, Consentimientos, Mensajes, Dentalink, Usuarios, Privacidad, Accesos denegados) y rango de fechas. <span class="ui">Cargar más registros</span> muestra entradas más antiguas. Un punto ámbar junto al número indica un registro recién creado que el sistema sellará en unos segundos.</p>
+
+<!-- ============================ 14. SEGURIDAD ============================ -->
+<h1 class="chapter">Protección de datos y seguridad</h1>
+<p class="lead-p">Los datos de los pacientes están protegidos por ley. La seguridad del sistema depende también de cómo lo usa cada persona.</p>
+
+<h2>Buenas prácticas</h2>
+<div class="grid2">
+  <div class="box">
+    <h3 style="color:var(--ok)">Sí</h3>
+    <ul class="do">
+      <li>Usar solo su propia cuenta.</li>
+      <li>Bloquear el computador (<kbd>Windows</kbd> + <kbd>L</kbd>) al alejarse del puesto.</li>
+      <li>Proteger el celular con bloqueo de pantalla, porque contiene su autenticador.</li>
+      <li>Pedir el RUT solo con el formulario seguro o de forma presencial.</li>
+      <li>Registrar en «Motivo de consulta» solo la categoría general.</li>
+      <li>Cerrar sesión al terminar el turno, sobre todo en equipos compartidos.</li>
+      <li>Avisar de inmediato al administrador ante cualquier incidente.</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3 style="color:var(--bad)">No</h3>
+    <ul class="dont-list">
+      <li>Compartir su contraseña o sus códigos. Nadie de la clínica ni de soporte se los pedirá.</li>
+      <li>Pedir o escribir el RUT por WhatsApp, Instagram o Facebook.</li>
+      <li>Registrar diagnósticos, tratamientos o información clínica en el CRM.</li>
+      <li>Descargar adjuntos de pacientes en equipos personales o reenviarlos.</li>
+      <li>Fotografiar la pantalla o copiar datos de pacientes a planillas u otros medios.</li>
+      <li>Usar el sistema desde computadores públicos o redes Wi-Fi abiertas.</li>
+    </ul>
+  </div>
+</div>
+<p class="small muted" style="margin-top:8pt">Recuerde: toda acción queda registrada en la auditoría con usuario, fecha e IP.</p>
+
+<h2>Qué hacer ante un incidente</h2>
+<p>Se considera incidente cualquier situación que pueda exponer datos de pacientes. Por ejemplo: pérdida o robo del celular o del computador, sospecha de que alguien conoce su contraseña, un mensaje enviado a la persona equivocada o un acceso que usted no reconoce.</p>
+<ol class="steps">
+  <li><b>Avisar de inmediato</b> al administrador del sistema (Anexo C).</li>
+  <li>Si se trata de su cuenta, cambiar la contraseña. El administrador reiniciará su 2FA si corresponde.</li>
+  <li>El administrador desactiva las cuentas afectadas, revisa la auditoría (P-16) y documenta lo ocurrido.</li>
+  <li>La dirección de la clínica evalúa, con asesoría legal, si corresponde notificar a la autoridad o a las personas afectadas conforme a la Ley 21.719.</li>
+</ol>
+
+<!-- ============================ 15. FAQ ============================ -->
+<h1 class="chapter">Preguntas frecuentes y solución de problemas</h1>
+<table class="dense">
+  <thead><tr><th style="width:30%">Situación</th><th style="width:28%">Causa probable</th><th>Qué hacer</th></tr></thead>
+  <tr><td>«No me llega el código de verificación al correo»</td><td>El código no se envía por correo: lo genera la aplicación autenticadora.</td><td>Abra Google o Microsoft Authenticator y use el código de la cuenta <b>Odontología Magnolia</b>. Si no tiene la cuenta en la aplicación, pida al administrador <span class="ui">Reiniciar 2FA</span>.</td></tr>
+  <tr><td>El código es rechazado</td><td>El código venció, ya se usó o la hora del celular está desfasada.</td><td>Espere el código siguiente. Active la fecha y hora automáticas del celular.</td></tr>
+  <tr><td>«Cuenta bloqueada»</td><td>5 intentos fallidos.</td><td>Espere 15 minutos o pida el desbloqueo al administrador.</td></tr>
+  <tr><td>Olvidé mi contraseña</td><td>—</td><td>El administrador usa <span class="ui">Restablecer contraseña</span> y le entrega una temporal.</td></tr>
+  <tr><td>Cambié o perdí mi celular</td><td>El autenticador estaba en el celular anterior.</td><td>El administrador usa <span class="ui">Reiniciar 2FA</span>. Si hubo pérdida o robo, avise de inmediato (14.2).</td></tr>
+  <tr><td>La sesión se cerró sola</td><td>30 min sin actividad, 12 h de sesión, cambio de contraseña en otro equipo o cambio de rol.</td><td>Vuelva a ingresar (P-02).</td></tr>
+  <tr><td>El indicador dice «Reconectando…»</td><td>Conexión a internet intermitente.</td><td>Revise la conexión y recargue la página (<kbd>F5</kbd>).</td></tr>
+  <tr><td>Aparece un aviso amarillo sobre el RUT y el mensaje no sale</td><td>El mensaje pide o menciona el RUT.</td><td>Reescríbalo sin mencionar el RUT, o use <span class="ui">Enviar formulario seguro</span>.</td></tr>
+  <tr><td>Aviso de «más de 24 h» en WhatsApp</td><td>Se cerró la ventana de atención de WhatsApp.</td><td>Use <span class="ui">Iniciar WhatsApp (plantilla)</span>.</td></tr>
+  <tr><td>El mensaje aparece en rojo</td><td>No se pudo entregar.</td><td>Lea el motivo bajo el mensaje, corrija y reintente.</td></tr>
+  <tr><td>No aparece el cuadro de respuesta</td><td>Lead de formulario, paciente con «No contactar» o rol sin permiso.</td><td>Ver 6.6 y 7.7.</td></tr>
+  <tr><td>No aparece el botón «Agendar en Dentalink»</td><td>Falta el consentimiento o el RUT.</td><td>Envíe el formulario seguro (P-07) o registre el consentimiento presencial (P-08).</td></tr>
+  <tr><td>La derivación quedó con error</td><td>Dentalink rechazó los datos o no respondió.</td><td>Corrija y use <span class="ui">Reintentar derivación</span>. Si persiste, informe al administrador.</td></tr>
+  <tr><td>El paciente dice que el enlace no funciona</td><td>El enlace venció (72 h), ya se usó o fue reemplazado por uno nuevo.</td><td>Use <span class="ui">Reenviar formulario seguro</span>.</td></tr>
+  <tr><td>Un paciente pide no ser contactado</td><td>Derecho de oposición.</td><td>Active <span class="ui">No contactar</span> en su ficha (7.7).</td></tr>
+  <tr><td>Un paciente pide que borren sus datos</td><td>Derecho de supresión.</td><td>Derive la solicitud al administrador (P-15).</td></tr>
+  <tr><td>Veo dos leads de la misma persona</td><td>La persona escribió por canales distintos con datos distintos.</td><td>Informe al administrador. No elimine ninguno de los dos.</td></tr>
+  <tr><td>No veo una opción del menú</td><td>Su rol no la incluye.</td><td>Consulte al administrador (capítulo 2).</td></tr>
+</table>
+
+<!-- ============================ 16. GLOSARIO ============================ -->
+<h1 class="chapter">Glosario</h1>
+<table>
+  <thead><tr><th style="width:26%">Término</th><th>Definición</th></tr></thead>
+  <tr><td>Adjunto</td><td>Foto, audio, video o PDF enviado por un paciente en una conversación.</td></tr>
+  <tr><td>Anonimizar</td><td>Eliminar de forma irreversible los datos que identifican a una persona, conservando solo las estadísticas.</td></tr>
+  <tr><td>Aplicación autenticadora</td><td>Aplicación del celular (Google o Microsoft Authenticator) que genera los códigos de 6 dígitos para ingresar.</td></tr>
+  <tr><td>Auditoría</td><td>Registro inalterable de las acciones realizadas en el sistema.</td></tr>
+  <tr><td>Campaña</td><td>Anuncio o acción publicitaria por la que llegó el lead. Se registra automáticamente.</td></tr>
+  <tr><td>Canal</td><td>Medio por el que llegó el contacto: WhatsApp, Instagram, Facebook o sitio web.</td></tr>
+  <tr><td>Consentimiento</td><td>Aceptación de la política de privacidad por parte del paciente, con versión, fecha y medio.</td></tr>
+  <tr><td>Conversión</td><td>Porcentaje de leads que llegan a tener una cita agendada.</td></tr>
+  <tr><td>CPA (costo por cita)</td><td>Inversión publicitaria dividida por las citas agendadas que generó. Indica cuánto cuesta conseguir una cita con publicidad.</td></tr>
+  <tr><td>Dentalink</td><td>Software clínico de la clínica, donde se gestionan pacientes, agenda y fichas clínicas.</td></tr>
+  <tr><td>Derivación</td><td>Envío del paciente y su cita a Dentalink desde el CRM.</td></tr>
+  <tr><td>Formulario seguro</td><td>Página propia de la clínica, a la que se accede con un enlace personal, donde el paciente acepta la política e ingresa su RUT.</td></tr>
+  <tr><td>Inversión publicitaria</td><td>Dinero gastado en anuncios de una campaña en un mes. Lo registra el administrador y se usa para calcular el CPA y el ROAS.</td></tr>
+  <tr><td>Lead</td><td>Persona interesada que todavía no agenda su hora.</td></tr>
+  <tr><td>Lead Ads</td><td>Formularios de anuncios de Instagram y Facebook. Llegan sin un chat abierto.</td></tr>
+  <tr><td>Plantilla de WhatsApp</td><td>Mensaje aprobado por WhatsApp que permite iniciar o retomar una conversación pasadas 24 horas.</td></tr>
+  <tr><td>Respuesta rápida</td><td>Texto predefinido que se inserta en la bandeja escribiendo «/» y un atajo.</td></tr>
+  <tr><td>ROAS (retorno de la inversión publicitaria)</td><td>Ingresos por tratamientos de los pacientes captados con publicidad divididos por lo invertido. Por ejemplo, 3x: cada $1 invertido trajo $3.</td></tr>
+  <tr><td>RUT enmascarado</td><td>RUT del que se muestran solo los últimos dígitos, por ejemplo <code>••.•••.678-5</code>.</td></tr>
+  <tr><td>Seguimiento</td><td>Recordatorio con fecha, nota y responsable para una acción pendiente con un lead.</td></tr>
+  <tr><td>Verificación en dos pasos (2FA)</td><td>Ingreso con contraseña más un código de la aplicación autenticadora.</td></tr>
+  <tr><td>Ventana de 24 horas</td><td>Regla de WhatsApp: se puede escribir libremente durante las 24 horas siguientes al último mensaje del paciente.</td></tr>
+</table>
+
+<!-- ============================ ANEXOS ============================ -->
+<h1 class="chapter annex" data-label="Anexo A">Referencia rápida</h1>
+<table>
+  <thead><tr><th style="width:36%">Quiero…</th><th>Cómo</th><th style="width:10%">Ver</th></tr></thead>
+  <tr><td>Ingresar al sistema</td><td>Correo + contraseña → código de la aplicación autenticadora → <span class="ui">Verificar</span></td><td>P-02</td></tr>
+  <tr><td>Responder un mensaje</td><td>Bandeja → conversación → escribir → <kbd>Enter</kbd></td><td>P-03</td></tr>
+  <tr><td>Insertar una respuesta rápida</td><td>Escribir <kbd>/</kbd> + atajo → <kbd>Enter</kbd> → revisar → <kbd>Enter</kbd></td><td>P-04</td></tr>
+  <tr><td>Cambiar el estado de un lead</td><td>Arrastrar la tarjeta en Leads, o usar el selector de estado</td><td>P-05</td></tr>
+  <tr><td>Registrar un contacto telefónico</td><td>Leads → <span class="ui">Nuevo lead</span></td><td>P-06</td></tr>
+  <tr><td>Pedir el RUT al paciente</td><td><span class="ui">Enviar formulario seguro</span></td><td>P-07</td></tr>
+  <tr><td>Registrar el consentimiento en la clínica</td><td>Ficha → <span class="ui">Registrar presencial</span></td><td>P-08</td></tr>
+  <tr><td>Agendar la cita</td><td>Ficha → <span class="ui">Agendar en Dentalink</span></td><td>P-09</td></tr>
+  <tr><td>Dejar un recordatorio</td><td><span class="ui">Programar seguimiento</span></td><td>P-10</td></tr>
+  <tr><td>Registrar la inversión publicitaria</td><td>Inversión publicitaria → <span class="ui">Registrar inversión</span></td><td>P-11</td></tr>
+  <tr><td>Registrar el monto de un tratamiento</td><td>Ficha → <span class="ui">Monto del tratamiento (CLP)</span> → <span class="ui">Guardar</span></td><td>7.5</td></tr>
+  <tr><td>Marcar un lead como perdido</td><td>Estado <span class="st perdido">Perdido</span> + motivo</td><td>7.6</td></tr>
+  <tr><td>Bloquear el contacto con un paciente</td><td>Ficha → <span class="ui">No contactar</span></td><td>7.7</td></tr>
+  <tr><td>Cambiar mi contraseña</td><td>Mi nombre (arriba a la derecha) → <span class="ui">Cambiar contraseña</span></td><td>3.5</td></tr>
+  <tr><td>Ver mis pendientes</td><td>Seguimientos → <span class="ui">Asignados a mí</span> → <span class="ui">Pendientes</span></td><td>10.2</td></tr>
+</table>
+<h3>Atajos de teclado</h3>
+<table>
+  <thead><tr><th style="width:36%">Tecla</th><th>Acción</th></tr></thead>
+  <tr><td><kbd>Enter</kbd></td><td>Enviar el mensaje (o insertar la respuesta rápida seleccionada).</td></tr>
+  <tr><td><kbd>Shift</kbd> + <kbd>Enter</kbd></td><td>Nueva línea en el mensaje.</td></tr>
+  <tr><td><kbd>/</kbd></td><td>Abrir las respuestas rápidas.</td></tr>
+  <tr><td><kbd>↑</kbd> <kbd>↓</kbd> y <kbd>Tab</kbd></td><td>Elegir e insertar una respuesta rápida.</td></tr>
+  <tr><td><kbd>Esc</kbd></td><td>Cerrar una ventana de diálogo.</td></tr>
+  <tr><td><kbd>Windows</kbd> + <kbd>L</kbd></td><td>Bloquear el computador al alejarse del puesto.</td></tr>
+</table>
+
+<h1 class="chapter annex" data-label="Anexo B">Entorno de demostración</h1>
+<p>En la versión de demostración o de pruebas del sistema aparecen elementos que no existen en la versión de producción:</p>
+<ul>
+  <li>La etiqueta <b>Modo sandbox</b> junto al indicador <span class="ui">En tiempo real</span>: los mensajes <b>no se envían</b> realmente a los pacientes y quedan marcados como «simulado».</li>
+  <li>La opción de menú <b>Simulador (desarrollo)</b>, solo para administradores, que permite generar mensajes de prueba de cada canal.</li>
+  <li>En la ventana de Dentalink, un aviso de «modo simulado»: la cita no se crea en el Dentalink real.</li>
+</ul>
+<p>Las pantallas de este manual muestran la configuración de producción, sin esos elementos.</p>
+
+<h1 class="chapter annex" data-label="Anexo C">Contactos</h1>
+<p>Complete esta tabla al distribuir el manual:</p>
+<table class="sign">
+  <thead><tr><th style="width:36%">Función</th><th>Nombre</th><th style="width:30%">Teléfono / correo</th></tr></thead>
+  <tr><td>Administrador del sistema</td><td></td><td></td></tr>
+  <tr><td>Administrador suplente</td><td></td><td></td></tr>
+  <tr><td>Soporte técnico</td><td></td><td></td></tr>
+  <tr><td>Encargado de protección de datos</td><td></td><td></td></tr>
+  <tr><td>Dirección de la clínica</td><td></td><td></td></tr>
+</table>
+
+</body>
+</html>

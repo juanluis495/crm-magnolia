@@ -46,6 +46,7 @@ export async function exportLeadData(leadId: string) {
       doNotContact: lead.do_not_contact,
       createdAt: lead.created_at,
       appointmentAt: lead.appointment_at,
+      treatmentAmount: lead.treatment_amount,
       dentalinkPatientId: lead.dentalink_patient_id,
     },
     identities,
