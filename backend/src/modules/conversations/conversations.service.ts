@@ -1,5 +1,6 @@
 import { pool, query, queryOne, type Queryable } from '../../db/pool.js';
 import { cursorTimeSql, decodeCursor, encodeCursor } from '../../lib/cursor.js';
+import { dayRangeConditions } from '../../lib/dateRange.js';
 import { notFound } from '../../lib/errors.js';
 import type { Channel } from '../leads/constants.js';
 
@@ -78,6 +79,9 @@ export async function listConversations(f: {
   q?: string;
   unreadOnly?: boolean;
   leadId?: string;
+  /** Días "AAAA-MM-DD" (hora de Chile) sobre la fecha del último mensaje. */
+  from?: string;
+  to?: string;
   limit: number;
   cursor?: string;
 }): Promise<{ items: ConversationSummary[]; nextCursor: string | null }> {
@@ -90,6 +94,7 @@ export async function listConversations(f: {
   if (f.channel) where.push(`c.channel = ${p(f.channel)}`);
   if (f.unreadOnly) where.push('c.unread_count > 0');
   if (f.leadId) where.push(`c.lead_id = ${p(f.leadId)}`);
+  where.push(...dayRangeConditions('c.last_message_at', f, p));
   const cursor = decodeCursor(f.cursor);
   // Keyset: usa el índice (last_message_at DESC, id DESC); costo constante por página.
   if (cursor) where.push(`(c.last_message_at, c.id) < (${p(cursor.t)}::timestamptz, ${p(cursor.id)}::uuid)`);

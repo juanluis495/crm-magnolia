@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import { pool } from '../../db/pool.js';
+import { assertDayRange, dayRangeQuery } from '../../lib/dateRange.js';
 import { actorFrom, requireAuth, requirePermission } from '../../middleware/auth.js';
 import { emitToInbox } from '../../realtime/io.js';
 import { auditReq } from '../audit/audit.service.js';
@@ -17,12 +18,15 @@ const listSchema = z.object({
   q: z.string().trim().max(100).optional(),
   unread: z.enum(['true', 'false']).optional(),
   leadId: z.uuid().optional(),
+  // Rango por fecha del último mensaje (días de Chile, ambos incluidos).
+  ...dayRangeQuery,
   limit: z.coerce.number().int().min(1).max(100).default(40),
   cursor: z.string().max(300).optional(),
 });
 
 conversationsRouter.get('/', async (req, res) => {
   const f = listSchema.parse(req.query);
+  assertDayRange(f.from, f.to);
   const page = await listConversations({ ...f, unreadOnly: f.unread === 'true' });
   res.json(page);
 });

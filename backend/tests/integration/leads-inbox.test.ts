@@ -186,6 +186,55 @@ describe('Bandeja omnicanal y respuestas (RF1, HU01, HU02)', () => {
   });
 });
 
+describe('Filtro por fecha en bandeja y leads (hora de Chile)', () => {
+  const ids = (r: { body: { items: Array<{ id: string }> } }) => r.body.items.map((i) => i.id).sort();
+
+  async function twoLeadsOnDifferentDays() {
+    const a = await newWhatsappLead(4);
+    const b = await newWhatsappLead(5);
+    // "a" llegó el 10-11 a las 23:30 de Chile (02:30 UTC del 11-11): debe contar como día 10, no 11.
+    await pool.query(`UPDATE leads SET created_at = timestamptz '2026-11-10 23:30:00-03' WHERE id = $1`, [a.leadId]);
+    await pool.query(`UPDATE conversations SET last_message_at = timestamptz '2026-11-10 23:30:00-03' WHERE id = $1`, [a.conversationId]);
+    await pool.query(`UPDATE leads SET created_at = timestamptz '2026-11-12 09:00:00-03' WHERE id = $1`, [b.leadId]);
+    await pool.query(`UPDATE conversations SET last_message_at = timestamptz '2026-11-12 09:00:00-03' WHERE id = $1`, [b.conversationId]);
+    return { a, b };
+  }
+
+  it('filtra leads por fecha de ingreso (lista y tablero), con ambos días incluidos', async () => {
+    const { agent } = await loginAs('recepcionista');
+    const { a, b } = await twoLeadsOnDifferentDays();
+
+    expect(ids(await agent.get('/api/leads').query({ from: '2026-11-10', to: '2026-11-10' }))).toEqual([a.leadId]);
+    expect(ids(await agent.get('/api/leads').query({ from: '2026-11-11' }))).toEqual([b.leadId]);
+    expect(ids(await agent.get('/api/leads').query({ to: '2026-11-11' }))).toEqual([a.leadId]);
+    expect((await agent.get('/api/leads').query({ from: '2026-11-10', to: '2026-11-12' })).body.total).toBe(2);
+    expect((await agent.get('/api/leads').query({ from: '2026-11-13' })).body.total).toBe(0);
+
+    const board = await agent.get('/api/leads/board').query({ from: '2026-11-12', to: '2026-11-12' });
+    expect(board.body.columns.nuevo.map((l: { id: string }) => l.id)).toEqual([b.leadId]);
+    expect(board.body.counts.nuevo).toBe(1);
+  });
+
+  it('filtra la bandeja por fecha del último mensaje', async () => {
+    const { agent } = await loginAs('recepcionista');
+    const { a, b } = await twoLeadsOnDifferentDays();
+
+    expect(ids(await agent.get('/api/conversations').query({ from: '2026-11-10', to: '2026-11-10' }))).toEqual([a.conversationId]);
+    expect(ids(await agent.get('/api/conversations').query({ from: '2026-11-11', to: '2026-11-12' }))).toEqual([b.conversationId]);
+    expect(ids(await agent.get('/api/conversations').query({ from: '2026-11-10', channel: 'whatsapp' }))).toEqual([a.conversationId, b.conversationId].sort());
+  });
+
+  it('rechaza rangos invertidos y fechas inexistentes', async () => {
+    const { agent } = await loginAs('recepcionista');
+    for (const path of ['/api/leads', '/api/leads/board', '/api/conversations']) {
+      const inverted = await agent.get(path).query({ from: '2026-11-12', to: '2026-11-10' });
+      expect(inverted.status).toBe(400);
+      expect((await agent.get(path).query({ from: '2026-02-30' })).status).toBe(400);
+      expect((await agent.get(path).query({ to: '12-11-2026' })).status).toBe(400);
+    }
+  });
+});
+
 describe('Seguimientos y recordatorios (RF7, HU07)', () => {
   it('notifica al responsable cuando vence el seguimiento', async () => {
     const { agent, csrf, user } = await loginAs('recepcionista');
