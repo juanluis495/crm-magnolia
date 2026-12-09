@@ -18,6 +18,7 @@ import { Fragment, useEffect, useMemo, useRef, useState, type KeyboardEvent, typ
 import { Link, useSearchParams } from 'react-router';
 import { useAuth } from '../auth/AuthContext';
 import { Avatar, ChannelBadge, ChannelIcon, StatusBadge } from '../components/badges';
+import { DateRangeFilter, EMPTY_RANGE, type DayRange } from '../components/DateRangeFilter';
 import { ConsentLinkButton, FollowupButton, invalidateLead, StatusSelect } from '../components/leadActions';
 import { MediaAttachment } from '../components/MediaAttachment';
 import { useToast } from '../components/toast';
@@ -68,13 +69,15 @@ function ConversationList({ selectedId, onSelect }: { selectedId: string | null;
   const [channel, setChannel] = useState<Channel | ''>('');
   const [q, setQ] = useState('');
   const [unread, setUnread] = useState(false);
+  const [range, setRange] = useState<DayRange>(EMPTY_RANGE);
   const dq = useDebounced(q);
+  const filtered = Boolean(channel || dq || unread || range.from || range.to);
   // Paginación por cursor: cada página cuesta lo mismo aunque haya miles de conversaciones.
   const list = useInfiniteQuery({
-    queryKey: ['conversations', { channel, q: dq, unread }],
+    queryKey: ['conversations', { channel, q: dq, unread, from: range.from, to: range.to }],
     queryFn: ({ pageParam }) =>
       api<{ items: ConversationSummary[]; nextCursor: string | null }>('/conversations', {
-        query: { channel, q: dq, unread: unread || undefined, cursor: pageParam },
+        query: { channel, q: dq, unread: unread || undefined, from: range.from, to: range.to, cursor: pageParam },
       }),
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (last) => last.nextCursor ?? undefined,
@@ -90,6 +93,7 @@ function ConversationList({ selectedId, onSelect }: { selectedId: string | null;
           <Search className="pointer-events-none absolute top-2.5 left-2.5 size-4 text-stone-400" />
           <input className="input pl-8" placeholder="Buscar por nombre, teléfono o correo" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Buscar conversaciones" />
         </div>
+        <DateRangeFilter compact value={range} onChange={setRange} what="fecha del último mensaje" />
         <div className="flex flex-wrap items-center gap-1">
           {CHANNEL_FILTERS.map((f) => (
             <button
@@ -112,7 +116,11 @@ function ConversationList({ selectedId, onSelect }: { selectedId: string | null;
       </div>
       <ul className="scroll-thin min-h-0 flex-1 overflow-y-auto">
         {isLoading && <Spinner className="py-10" />}
-        {data && !data.length && <EmptyState icon={<Inbox className="size-5" />} title="Sin conversaciones">Cuando llegue un mensaje por cualquier canal aparecerá aquí.</EmptyState>}
+        {data && !data.length && (
+          <EmptyState icon={<Inbox className="size-5" />} title="Sin conversaciones">
+            {filtered ? 'Ninguna conversación coincide con los filtros. Prueba con otras fechas o quita un filtro.' : 'Cuando llegue un mensaje por cualquier canal aparecerá aquí.'}
+          </EmptyState>
+        )}
         {data?.map((c) => (
           <li key={c.id}>
             <button

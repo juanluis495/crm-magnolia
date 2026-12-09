@@ -1,0 +1,64 @@
+# Despliegue de DEMOSTRACIÓN en Render (plan gratuito) — Blueprint.
+# Render: New > Blueprint > este repositorio. Crea la base PostgreSQL y el servicio web (Dockerfile).
+#
+# Importante (plan gratuito):
+#  - Usar SOLO datos ficticios: el servidor queda fuera de Chile (Ley 21.719 / Ley 19.628).
+#  - El servicio se "duerme" tras 15 min sin visitas; la primera visita tarda ~1 min en despertar.
+#  - La base gratuita vence a los 30 días (Render avisa por correo; se puede pasar a un plan pagado).
+#  - El simulador de mensajes no está disponible (está prohibido en producción).
+#  - La aplicación se conecta con el usuario dueño de la base (no existe el rol magnolia_app).
+#
+# Secretos: Render genera ENCRYPTION_KEYS, BLIND_INDEX_KEY y la contraseña inicial del
+# administrador (SEED_ADMIN_PASSWORD); se ven en el panel del servicio > Environment.
+# APP_BASE_URL se toma automáticamente de la URL pública (RENDER_EXTERNAL_URL).
+
+services:
+  - type: web
+    name: crm-magnolia
+    runtime: docker
+    plan: free
+    region: virginia
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: PORT
+        value: "3000"
+      - key: PROCESS_ROLE
+        value: all
+      - key: SERVE_FRONTEND
+        value: "true"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: crm-magnolia-db
+          property: connectionString
+      - key: CHANNELS_MODE
+        value: sandbox
+      - key: DENTALINK_MODE
+        value: mock
+      - key: ENCRYPTION_ACTIVE_KEY_ID
+        value: k1
+      - key: ENCRYPTION_KEYS
+        generateValue: true
+      - key: BLIND_INDEX_KEY
+        generateValue: true
+      - key: SEED_ADMIN_EMAIL
+        value: admin@magnolia.cl
+      - key: SEED_ADMIN_NAME
+        value: Administrador Magnolia
+      - key: SEED_ADMIN_PASSWORD
+        generateValue: true
+      - key: SEED_DEMO
+        value: "true"
+
+databases:
+  - name: crm-magnolia-db
+    plan: free
+    region: virginia
+    postgresMajorVersion: "18"
+    databaseName: magnolia
+    user: magnolia_owner
+    # Sin acceso desde internet: solo el servicio web (red privada de Render).
+    ipAllowList: []

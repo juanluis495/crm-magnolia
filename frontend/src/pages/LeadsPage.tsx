@@ -16,6 +16,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useAuth } from '../auth/AuthContext';
 import { ChannelBadge, STATUS_DOT, StatusBadge } from '../components/badges';
+import { DateRangeFilter, EMPTY_RANGE, type DayRange } from '../components/DateRangeFilter';
 import { LostReasonModal } from '../components/leadActions';
 import { useToast } from '../components/toast';
 import { Alert, Button, cx, EmptyState, Field, Modal, PageHeader, Spinner } from '../components/ui';
@@ -202,9 +203,13 @@ function BoardView() {
   const [dragging, setDragging] = useState<Lead | null>(null);
   const [pendingLost, setPendingLost] = useState<Lead | null>(null);
   const [newOpen, setNewOpen] = useState(false);
-  const key = ['board', { channel, q: dq }];
+  const [range, setRange] = useState<DayRange>(EMPTY_RANGE);
+  const key = ['board', { channel, q: dq, from: range.from, to: range.to }];
 
-  const { data, isLoading } = useQuery({ queryKey: key, queryFn: () => api<Board>('/leads/board', { query: { channel, q: dq } }) });
+  const { data, isLoading } = useQuery({
+    queryKey: key,
+    queryFn: () => api<Board>('/leads/board', { query: { channel, q: dq, from: range.from, to: range.to } }),
+  });
 
   const move = useMutation({
     mutationFn: (v: { lead: Lead; status: LeadStatus; lostReason?: LostReason; note?: string }) =>
@@ -263,6 +268,7 @@ function BoardView() {
                 </option>
               ))}
             </select>
+            <DateRangeFilter value={range} onChange={setRange} what="fecha de ingreso del lead" />
             {can('leads:create') && (
               <Button icon={<Plus className="size-4" />} onClick={() => setNewOpen(true)}>
                 Nuevo lead

@@ -121,9 +121,30 @@ const schema = z.object({
   SEED_ADMIN_EMAIL: z.string().email().optional(),
   SEED_ADMIN_PASSWORD: z.string().optional(),
   SEED_ADMIN_NAME: z.string().default('Administrador'),
+  /**
+   * Carga los datos de demostración al arrancar (solo con CHANNELS_MODE=sandbox y DENTALINK_MODE=mock
+   * y si aún no hay leads). Pensado para una instalación de DEMOSTRACIÓN publicada en internet.
+   */
+  SEED_DEMO: bool(false),
 });
 
 export type Env = z.infer<typeof schema>;
+
+/**
+ * Ajustes para plataformas como Render, que generan secretos aleatorios (base64 de 32 bytes)
+ * y publican la URL del servicio en RENDER_EXTERNAL_URL:
+ *  - APP_BASE_URL toma RENDER_EXTERNAL_URL si no se definió.
+ *  - ENCRYPTION_KEYS acepta una clave sola (sin "id:") y la asocia a ENCRYPTION_ACTIVE_KEY_ID.
+ */
+export function applyPlatformDefaults(raw: Record<string, string | undefined>): Record<string, string | undefined> {
+  const out = { ...raw };
+  if (!out.APP_BASE_URL && out.RENDER_EXTERNAL_URL) out.APP_BASE_URL = out.RENDER_EXTERNAL_URL;
+  const keys = out.ENCRYPTION_KEYS?.trim();
+  if (keys && !keys.includes(':') && !keys.includes(',') && out.ENCRYPTION_ACTIVE_KEY_ID) {
+    out.ENCRYPTION_KEYS = `${out.ENCRYPTION_ACTIVE_KEY_ID.trim()}:${keys}`;
+  }
+  return out;
+}
 
 function load(): Env {
   // Una variable vacía ("CLAVE=") se trata como no definida: así aplica su valor por defecto
@@ -137,7 +158,7 @@ function load(): Env {
     const m = /^--(role|port)=(.+)$/.exec(arg);
     if (m) raw[m[1] === 'role' ? 'PROCESS_ROLE' : 'PORT'] = m[2];
   }
-  const parsed = schema.safeParse(raw);
+  const parsed = schema.safeParse(applyPlatformDefaults(raw));
   if (!parsed.success) {
     const detail = parsed.error.issues.map((i) => `  - ${i.path.join('.')}: ${i.message}`).join('\n');
     throw new Error(`Configuración inválida:\n${detail}`);

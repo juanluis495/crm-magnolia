@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { env } from '../../config/env.js';
 import { withTransaction } from '../../db/pool.js';
 import { decrypt } from '../../lib/crypto.js';
+import { assertDayRange, dayRangeQuery } from '../../lib/dateRange.js';
 import { notFound, unprocessable } from '../../lib/errors.js';
 import { formatRut } from '../../lib/rut.js';
 import { actorFrom, can, requireAuth, requirePermission } from '../../middleware/auth.js';
@@ -48,12 +49,15 @@ const listSchema = z.object({
   q: z.string().trim().max(100).optional(),
   assignedTo: z.uuid().optional(),
   campaign: z.string().trim().max(200).optional(),
+  // Rango por fecha de ingreso del lead (días de Chile, ambos incluidos).
+  ...dayRangeQuery,
   limit: z.coerce.number().int().min(1).max(200).default(50),
   offset: z.coerce.number().int().min(0).default(0),
 });
 
 leadsRouter.get('/', async (req, res) => {
   const f = listSchema.parse(req.query);
+  assertDayRange(f.from, f.to);
   const scope = scopeOf(req);
   const { total, rows } = await listLeads({ ...f, derivedOnly: scope.derivedOnly });
   res.json({ total, items: rows.map((r) => toLeadDto(r, scope)) });
@@ -61,6 +65,7 @@ leadsRouter.get('/', async (req, res) => {
 
 leadsRouter.get('/board', requirePermission('leads:read'), async (req, res) => {
   const f = listSchema.omit({ status: true, limit: true, offset: true }).parse(req.query);
+  assertDayRange(f.from, f.to);
   const { rows, counts } = await leadBoard(f);
   const columns = Object.fromEntries(LEAD_STATUSES.map((s) => [s, [] as ReturnType<typeof toLeadDto>[]]));
   for (const r of rows) columns[r.status].push(toLeadDto(r));

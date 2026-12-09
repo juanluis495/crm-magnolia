@@ -158,8 +158,9 @@ function pick<T>(arr: T[], i: number): T {
 }
 
 async function seedDemo(admin: { id: string; email: string }): Promise<void> {
-  if (env.NODE_ENV === 'production' || env.CHANNELS_MODE !== 'sandbox' || env.DENTALINK_MODE !== 'mock') {
-    throw new Error('Los datos demo solo se cargan con NODE_ENV!=production, CHANNELS_MODE=sandbox y DENTALINK_MODE=mock.');
+  // En producción solo con SEED_DEMO=true explícito (instalación de demostración publicada).
+  if ((env.NODE_ENV === 'production' && !env.SEED_DEMO) || env.CHANNELS_MODE !== 'sandbox' || env.DENTALINK_MODE !== 'mock') {
+    throw new Error('Los datos demo solo se cargan con CHANNELS_MODE=sandbox y DENTALINK_MODE=mock (y en producción, con SEED_DEMO=true).');
   }
   const exists = await queryOne(`SELECT 1 FROM leads LIMIT 1`);
   if (exists) {
@@ -333,7 +334,7 @@ async function seedDemoMarketing(admin: { id: string }): Promise<void> {
 }
 
 async function main() {
-  const demo = process.argv.includes('--demo');
+  const demo = process.argv.includes('--demo') || env.SEED_DEMO;
   await seedPolicy();
   await seedQuickReplies();
   const admin = await seedAdmin();

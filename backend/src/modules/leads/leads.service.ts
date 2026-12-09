@@ -1,5 +1,6 @@
 import { pool, query, queryOne, withTransaction, type Queryable } from '../../db/pool.js';
 import { blindIndex, encrypt } from '../../lib/crypto.js';
+import { dayRangeConditions } from '../../lib/dateRange.js';
 import { badRequest, notFound, unprocessable } from '../../lib/errors.js';
 import { maskPhone, normalizePhone } from '../../lib/phone.js';
 import { cleanRut, isValidRut, normalizeRut, rutHint } from '../../lib/rut.js';
@@ -103,6 +104,9 @@ export interface LeadFilters {
   q?: string;
   assignedTo?: string;
   campaign?: string;
+  /** Días "AAAA-MM-DD" (hora de Chile) sobre la fecha de ingreso del lead. */
+  from?: string;
+  to?: string;
   derivedOnly?: boolean;
   limit: number;
   offset: number;
@@ -120,6 +124,7 @@ function buildWhere(f: Omit<LeadFilters, 'limit' | 'offset'>) {
   if (f.channel) where.push(`l.channel = ${p(f.channel)}`);
   if (f.assignedTo) where.push(`l.assigned_to = ${p(f.assignedTo)}`);
   if (f.campaign) where.push(`l.campaign = ${p(f.campaign)}`);
+  where.push(...dayRangeConditions('l.created_at', f, p));
   if (f.q) {
     const q = f.q.trim();
     if (isValidRut(q) && /-/.test(q)) {
